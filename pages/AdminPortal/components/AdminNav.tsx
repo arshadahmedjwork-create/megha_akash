@@ -59,6 +59,9 @@ const AdminNav: React.FC<AdminNavProps> = ({ onLogout }) => {
             <NavLink to="/admin/export" className={navLinkClass}>
               Export
             </NavLink>
+            <NavLink to="/admin/content" className={navLinkClass}>
+              Content
+            </NavLink>
           </div>
           <button
             onClick={onLogout}

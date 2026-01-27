@@ -86,89 +86,89 @@ function tagMemory(messageText: string): TaggingResult {
     console.log("=== TAGGING DEBUG ===");
     console.log("Input text:", messageText);
     console.log("Input length:", messageText?.length || 0);
-    
+
     const normalized = (messageText || "").toLowerCase().trim();
     const words = normalized.split(/\s+/).filter(w => w.length > 0);
     const tokenCount = words.length;
-    
+
     console.log("Token count:", tokenCount);
-    
+
     const tags: string[] = [];
     const scores: Record<string, number> = {};
-  
-  // Dynamic minScore based on text length (shorter text = lower threshold)
-  const dynamicMinScore = tokenCount < 20 ? 1 : tokenCount < 40 ? 2 : 3;
-  console.log("Dynamic minScore:", dynamicMinScore);
-  
-  // Check phrases first (higher weight)
-  for (const category of TAXONOMY) {
-    let phraseMatches = 0;
-    if (category.phrases) {
-      for (const phrase of category.phrases) {
-        if (normalized.includes(phrase)) {
-          phraseMatches++;
-          console.log(`  ✓ Phrase match "${phrase}" in ${category.id}`);
+
+    // Dynamic minScore based on text length (shorter text = lower threshold)
+    const dynamicMinScore = tokenCount < 20 ? 1 : tokenCount < 40 ? 2 : 3;
+    console.log("Dynamic minScore:", dynamicMinScore);
+
+    // Check phrases first (higher weight)
+    for (const category of TAXONOMY) {
+      let phraseMatches = 0;
+      if (category.phrases) {
+        for (const phrase of category.phrases) {
+          if (normalized.includes(phrase)) {
+            phraseMatches++;
+            console.log(`  ✓ Phrase match "${phrase}" in ${category.id}`);
+          }
         }
       }
-    }
-    
-    // Check individual keywords
-    let keywordMatches = 0;
-    for (const keyword of category.keywords) {
-      if (words.includes(keyword) || normalized.includes(keyword)) {
-        keywordMatches++;
+
+      // Check individual keywords
+      let keywordMatches = 0;
+      for (const keyword of category.keywords) {
+        if (words.includes(keyword) || normalized.includes(keyword)) {
+          keywordMatches++;
+        }
+      }
+
+      // Calculate score: phrases worth 2 points, keywords worth 1 point
+      const rawScore = (phraseMatches * 2) + keywordMatches;
+
+      if (rawScore > 0) {
+        // Normalize score to 1-5 range
+        const normalizedScore = Math.min(5, Math.max(1, rawScore + 1));
+        tags.push(category.id);
+        scores[category.id] = normalizedScore;
+        console.log(`  ${category.id}: score=${normalizedScore} (phrases=${phraseMatches}, keywords=${keywordMatches})`);
       }
     }
-    
-    // Calculate score: phrases worth 2 points, keywords worth 1 point
-    const rawScore = (phraseMatches * 2) + keywordMatches;
-    
-    if (rawScore > 0) {
-      // Normalize score to 1-5 range
-      const normalizedScore = Math.min(5, Math.max(1, rawScore + 1));
-      tags.push(category.id);
-      scores[category.id] = normalizedScore;
-      console.log(`  ${category.id}: score=${normalizedScore} (phrases=${phraseMatches}, keywords=${keywordMatches})`);
+
+    // Determine top tag
+    let topTag = "";
+    let topScore = 0;
+    for (const [tag, score] of Object.entries(scores)) {
+      if (score > topScore) {
+        topScore = score;
+        topTag = tag;
+      }
     }
-  }
-  
-  // Determine top tag
-  let topTag = "";
-  let topScore = 0;
-  for (const [tag, score] of Object.entries(scores)) {
-    if (score > topScore) {
-      topScore = score;
-      topTag = tag;
+
+    // FAIL-OPEN: If no theme detected, use fallback
+    let needsReview = false;
+    if (!topTag || tags.length === 0) {
+      console.log("  ⚠️  No confident theme detected, using fallback");
+      topTag = "general_memory";
+      tags.push("general_memory");
+      scores["general_memory"] = 1;
+      needsReview = true;
     }
-  }
-  
-  // FAIL-OPEN: If no theme detected, use fallback
-  let needsReview = false;
-  if (!topTag || tags.length === 0) {
-    console.log("  ⚠️  No confident theme detected, using fallback");
-    topTag = "general_memory";
-    tags.push("general_memory");
-    scores["general_memory"] = 1;
-    needsReview = true;
-  }
-  
-  // Calculate confidence: higher score + more tokens = higher confidence
-  const confidence = topScore / (tokenCount + 3);
-  console.log(`Confidence: ${confidence.toFixed(3)} (topScore=${topScore}, tokens=${tokenCount})`);
-  
-  // Flag low confidence submissions for review
-  if (confidence < 0.15 && !needsReview) {
-    needsReview = true;
-    console.log("  ⚠️  Low confidence, flagging for review");
-  }
-  
-  console.log("=== RESULT ===");
-  console.log("Top tag:", topTag);
-  console.log("All tags:", tags);
-  console.log("Needs review:", needsReview);
-  console.log("==================");
-  
-  return { tags, topTag, scores, confidence, needsReview };
+
+    // Calculate confidence: higher score + more tokens = higher confidence
+    const confidence = topScore / (tokenCount + 3);
+    console.log(`Confidence: ${confidence.toFixed(3)} (topScore=${topScore}, tokens=${tokenCount})`);
+
+    // Flag low confidence submissions for review
+    if (confidence < 0.15 && !needsReview) {
+      needsReview = true;
+      console.log("  ⚠️  Low confidence, flagging for review");
+    }
+
+    console.log("=== RESULT ===");
+    console.log("Top tag:", topTag);
+    console.log("All tags:", tags);
+    console.log("Needs review:", needsReview);
+    console.log("==================");
+
+    return { tags, topTag, scores, confidence, needsReview };
   } catch (error) {
     console.error("tagMemory crashed:", error);
     // Return safe fallback
@@ -201,45 +201,19 @@ async function uploadAudio(
   audioBuffer: Uint8Array
 ): Promise<string> {
   const audioPath = `audio/${submissionId}.webm`;
-  
+
   const { data, error } = await supabase.storage
     .from("alumni-audio")
     .upload(audioPath, audioBuffer, {
       contentType: "audio/webm",
       upsert: false,
     });
-  
+
   if (error) {
     throw new Error(`Audio upload failed: ${error.message}`);
   }
-  
-  return audioPath;
-}
 
-/**
- * Upload video file to Supabase Storage
- */
-async function uploadVideo(
-  supabase: any,
-  submissionId: string,
-  videoBuffer: Uint8Array,
-  mimeType: string
-): Promise<string> {
-  const ext = mimeType.split("/")[1] || "mp4";
-  const videoPath = `videos/${submissionId}.${ext}`;
-  
-  const { data, error } = await supabase.storage
-    .from("alumni-videos")
-    .upload(videoPath, videoBuffer, {
-      contentType: mimeType,
-      upsert: false,
-    });
-  
-  if (error) {
-    throw new Error(`Video upload failed: ${error.message}`);
-  }
-  
-  return videoPath;
+  return audioPath;
 }
 
 /**
@@ -252,27 +226,20 @@ async function rollbackUploads(
   videoPath: string | null
 ): Promise<void> {
   const pathsToDelete: string[] = [];
-  
+
   if (audioPath) {
     pathsToDelete.push(audioPath);
   }
-  
-  if (videoPath) {
-    pathsToDelete.push(videoPath);
-  }
-  
+
+  // videoPath ignored
+
   if (pathsToDelete.length === 0) return;
-  
+
   // Delete from audio bucket
   if (audioPath) {
     await supabase.storage.from("alumni-audio").remove([audioPath]);
   }
-  
-  // Delete from video bucket
-  if (videoPath) {
-    await supabase.storage.from("alumni-videos").remove([videoPath]);
-  }
-  
+
   console.log(`Rolled back ${pathsToDelete.length} uploaded files`);
 }
 
@@ -281,11 +248,11 @@ async function rollbackUploads(
  */
 async function parseFormData(request: Request): Promise<FormData> {
   const contentType = request.headers.get("content-type") || "";
-  
+
   if (!contentType.includes("multipart/form-data")) {
     throw new Error("Content-Type must be multipart/form-data");
   }
-  
+
   return await request.formData();
 }
 
@@ -297,31 +264,31 @@ serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
-  
+
   try {
     // Initialize Supabase client with service role
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    
+
     if (!supabaseUrl || !supabaseServiceKey) {
-      console.error("Missing environment variables:", { 
-        hasUrl: !!supabaseUrl, 
-        hasKey: !!supabaseServiceKey 
+      console.error("Missing environment variables:", {
+        hasUrl: !!supabaseUrl,
+        hasKey: !!supabaseServiceKey
       });
       return new Response(
-        JSON.stringify({ 
+        JSON.stringify({
           error: "Server configuration error",
           details: "Missing required environment variables"
         }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
-    
+
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
-    
+
     // Parse incoming request
     const formData = await parseFormData(req);
-    
+
     // Extract submission ID
     const submissionId = formData.get("submissionId") as string;
     if (!submissionId) {
@@ -330,7 +297,7 @@ serve(async (req: Request) => {
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
-    
+
     // Extract form fields
     const formDataJson = formData.get("formData") as string;
     if (!formDataJson) {
@@ -339,10 +306,10 @@ serve(async (req: Request) => {
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
-    
+
     const parsedFormData = JSON.parse(formDataJson);
     const messageText = formData.get("messageText") as string;
-    
+
     // STEP 1: QUALITY GATE - Tag and validate BEFORE any uploads
     console.log("STEP 1: Tagging memory content...");
     let tagging;
@@ -359,7 +326,7 @@ serve(async (req: Request) => {
         needsReview: true,
       };
     }
-    
+
     const rejectionReason = validateQualityGate(tagging);
     if (rejectionReason) {
       console.log(`REJECTED: ${rejectionReason}`);
@@ -374,13 +341,13 @@ serve(async (req: Request) => {
         { status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
-    
+
     console.log(`PASSED quality gate. Top tag: ${tagging.topTag} (score: ${tagging.scores[tagging.topTag]})`);
-    
+
     // STEP 2: Upload media files (only after passing quality gate)
     let audioPath: string | null = null;
     let videoPath: string | null = null;
-    
+
     try {
       // Upload audio if present
       const audioFile = formData.get("audioFile") as File | null;
@@ -390,47 +357,48 @@ serve(async (req: Request) => {
         audioPath = await uploadAudio(supabase, submissionId, audioBuffer);
         console.log(`Audio uploaded: ${audioPath}`);
       }
-      
-      // Upload video if present
-      const videoFile = formData.get("videoFile") as File | null;
-      if (videoFile) {
-        console.log("STEP 2b: Uploading video file...");
-        const videoBuffer = new Uint8Array(await videoFile.arrayBuffer());
-        videoPath = await uploadVideo(supabase, submissionId, videoBuffer, videoFile.type);
-        console.log(`Video uploaded: ${videoPath}`);
-      }
-      
+
+      // Video upload REMOVED as per requirements
+
       // STEP 3: Insert database record
       console.log("STEP 3: Inserting database record...");
+
+      const insertPayload = {
+        id: submissionId,
+        full_name: parsedFormData.fullName,
+        institution: parsedFormData.institution,
+        batch_year: parseInt(parsedFormData.batchYear),
+        roll_number: parsedFormData.rollNumber,
+        date_of_birth: parsedFormData.dateOfBirth,
+        email: parsedFormData.email,
+        phone: parsedFormData.phone || null,
+        message_text: messageText,
+        audio_path: audioPath,
+        // video_path removed
+        consent_given: parsedFormData.consentGiven,
+        tags: tagging.tags,
+        top_tag: tagging.topTag,
+        tag_scores: tagging.scores,
+        rejected: false,
+        review_status: tagging.needsReview ? "flagged" : "pending",
+        // New Professional Details
+        designation: parsedFormData.designation || null,
+        work_place: parsedFormData.workPlace || null,
+        country: parsedFormData.country || null,
+        region: parsedFormData.region || null
+      };
+
       const { data, error } = await supabase
         .from("alumni_submissions")
-        .insert({
-          id: submissionId,
-          full_name: parsedFormData.fullName,
-          institution: parsedFormData.institution,
-          batch_year: parseInt(parsedFormData.batchYear),
-          roll_number: parsedFormData.rollNumber,
-          date_of_birth: parsedFormData.dateOfBirth,
-          email: parsedFormData.email,
-          phone: parsedFormData.phone || null,
-          message_text: messageText,
-          audio_path: audioPath,
-          video_path: videoPath,
-          consent_given: parsedFormData.consentGiven,
-          tags: tagging.tags,
-          top_tag: tagging.topTag,
-          tag_scores: tagging.scores,
-          rejected: false,
-          review_status: tagging.needsReview ? "flagged" : "pending",
-        });
-      
+        .insert(insertPayload);
+
       if (error) {
         console.error("Database insert failed:", error);
         throw new Error(`Database insert failed: ${error.message}`);
       }
-      
+
       console.log("SUCCESS: Submission created");
-      
+
       return new Response(
         JSON.stringify({
           status: "accepted",
@@ -440,12 +408,12 @@ serve(async (req: Request) => {
         }),
         { status: 201, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
-      
+
     } catch (uploadError) {
       // CRITICAL: Rollback all uploads on any failure
       console.error("Upload or insert failed, rolling back...", uploadError);
-      await rollbackUploads(supabase, audioPath, videoPath);
-      
+      await rollbackUploads(supabase, audioPath, null);
+
       return new Response(
         JSON.stringify({
           error: "Submission failed",
@@ -454,7 +422,7 @@ serve(async (req: Request) => {
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
-    
+
   } catch (error) {
     console.error("Edge function error:", error);
     return new Response(

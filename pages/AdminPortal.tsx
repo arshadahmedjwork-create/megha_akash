@@ -7,6 +7,7 @@ import DashboardPage from './AdminPortal/DashboardPage';
 import SubmissionsPage from './AdminPortal/SubmissionsPage';
 import AdminsPage from './AdminPortal/AdminsPage';
 import ExportPage from './AdminPortal/ExportPage';
+import ContentPage from './AdminPortal/ContentPage';
 import { supabase } from '../services/supabaseClient';
 
 const AdminPortal: React.FC = () => {
@@ -87,6 +88,7 @@ const AdminPortal: React.FC = () => {
       <Route path="/submissions" element={<SubmissionsPage onLogout={handleLogout} />} />
       <Route path="/admins" element={<AdminsPage onLogout={handleLogout} />} />
       <Route path="/export" element={<ExportPage onLogout={handleLogout} />} />
+      <Route path="/content" element={<ContentPage onLogout={handleLogout} />} />
       <Route path="/*" element={<Navigate to="/admin/dashboard" />} />
     </Routes>
   );

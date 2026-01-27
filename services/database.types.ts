@@ -38,7 +38,9 @@ export interface Database {
           review_status: string
           admin_notes: string | null
           rejected: boolean
-          rejection_reason: string | null
+          designation: string | null
+          work_place: string | null
+          country: string | null
         }
         Insert: {
           id: string
@@ -61,6 +63,9 @@ export interface Database {
           admin_notes?: string | null
           rejected?: boolean
           rejection_reason?: string | null
+          designation?: string | null
+          work_place?: string | null
+          country?: string | null
         }
         Update: {
           id?: string
@@ -83,6 +88,61 @@ export interface Database {
           admin_notes?: string | null
           rejected?: boolean
           rejection_reason?: string | null
+          designation?: string | null
+          work_place?: string | null
+          country?: string | null
+        }
+      }
+      site_content: {
+        Row: {
+          id: string
+          key: string
+          value: string | null
+          type: 'text' | 'image' | 'link'
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          id?: string
+          key: string
+          value?: string | null
+          type: 'text' | 'image' | 'link'
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          id?: string
+          key?: string
+          value?: string | null
+          type?: 'text' | 'image' | 'link'
+          updated_at?: string
+          updated_by?: string | null
+        }
+      }
+      gallery_items: {
+        Row: {
+          id: string
+          image_url: string
+          caption: string | null
+          sort_order: number
+          is_visible: boolean
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          image_url: string
+          caption?: string | null
+          sort_order?: number
+          is_visible?: boolean
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          image_url?: string
+          caption?: string | null
+          sort_order?: number
+          is_visible?: boolean
+          created_at?: string
         }
       }
     }

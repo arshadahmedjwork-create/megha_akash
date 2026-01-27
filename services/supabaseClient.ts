@@ -46,11 +46,13 @@ export async function submitAlumniMemory(
     dateOfBirth: string;
     email: string;
     phone?: string;
+    designation?: string;
+    workPlace?: string;
+    country?: string;
     consentGiven: boolean;
   },
   messageText: string,
-  audioFile?: File,
-  videoFile?: File
+  audioFile?: File
 ): Promise<{
   status: 'accepted' | 'rejected';
   submissionId?: string;
@@ -59,21 +61,17 @@ export async function submitAlumniMemory(
   topTag?: string;
 }> {
   const submissionId = crypto.randomUUID();
-  
+
   // Build multipart form data
   const payload = new FormData();
   payload.append('submissionId', submissionId);
   payload.append('formData', JSON.stringify(formData));
   payload.append('messageText', messageText);
-  
+
   if (audioFile) {
     payload.append('audioFile', audioFile);
   }
-  
-  if (videoFile) {
-    payload.append('videoFile', videoFile);
-  }
-  
+
   // Call Edge Function using fetch to handle both 2xx and 422 responses
   const functionUrl = `${supabaseUrl}/functions/v1/submit-alumni-memory`;
   const response = await fetch(functionUrl, {
@@ -83,19 +81,19 @@ export async function submitAlumniMemory(
     },
     body: payload,
   });
-  
+
   const data = await response.json();
-  
+
   // Handle rejection (422) as a valid response
   if (response.status === 422) {
     return data; // Contains { status: 'rejected', reason: '...' }
   }
-  
+
   // Handle other errors
   if (!response.ok) {
     throw new Error(data.error || `Submission failed with status ${response.status}`);
   }
-  
+
   return data;
 }
 
@@ -113,11 +111,11 @@ export async function getMediaSignedUrls(
   const { data, error } = await supabase.functions.invoke('get-media-signed-url', {
     body: { paths, expiresIn },
   });
-  
+
   if (error) {
     throw new Error(`Failed to get signed URLs: ${error.message}`);
   }
-  
+
   return data.signedUrls;
 }
 
@@ -135,29 +133,29 @@ export async function getSubmissions(filters?: {
     .from('alumni_submissions')
     .select('*')
     .order('created_at', { ascending: false });
-  
+
   if (filters?.reviewStatus) {
     query = query.eq('review_status', filters.reviewStatus);
   }
-  
+
   if (filters?.institution) {
     query = query.eq('institution', filters.institution);
   }
-  
+
   if (filters?.batchYear) {
     query = query.eq('batch_year', filters.batchYear);
   }
-  
+
   if (filters?.rejected !== undefined) {
     query = query.eq('rejected', filters.rejected);
   }
-  
+
   const { data, error } = await query;
-  
+
   if (error) {
     throw new Error(`Failed to fetch submissions: ${error.message}`);
   }
-  
+
   return data;
 }
 
@@ -177,7 +175,7 @@ export async function updateSubmissionStatus(
     })
     .eq('id', submissionId)
     .select(); // Add select() to return updated row and properly trigger RLS
-  
+
   if (error) {
     console.error('Update error:', error);
     throw new Error(`Failed to update submission: ${error.message}`);

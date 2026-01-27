@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Navbar } from "@/components/Navbar";
 import { HeroCTA } from "@/components/HeroCTA";
+import { DynamicGallery } from "@/components/DynamicGallery";
 import { LegacySection } from "@/components/LegacySection";
 import { TestimonialSection } from "@/components/TestimonialSection";
 import { CampusBanner } from "@/components/CampusBanner";
@@ -17,6 +18,8 @@ const HomePage: React.FC = () => {
       <Navbar />
       <main className="flex-1">
         <HeroCTA />
+        <div className="my-8"></div>
+        <DynamicGallery />
         <LegacySection />
         <TestimonialSection />
         <CampusBanner />

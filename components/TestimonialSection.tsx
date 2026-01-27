@@ -1,10 +1,11 @@
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { SectionBlock } from "@/components/SectionBlock";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { fadeInUp } from "@/lib/motionPresets";
+import { contentService } from "@/services/contentService";
 
-const testimonial = {
+const defaultTestimonial = {
   quote: "St. Joseph's shaped not just my career, but my character. The values I learned here have guided me through every challenge and triumph in life.",
   author: "Distinguished Alumni",
   batch: "Class of 1985",
@@ -14,6 +15,23 @@ export function TestimonialSection() {
   const reducedMotion = useReducedMotion();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  const [testimonial, setTestimonial] = useState(defaultTestimonial);
+
+  useEffect(() => {
+    contentService.getSiteContent(['testimonial_quote', 'testimonial_author', 'testimonial_batch'])
+      .then(data => {
+        const map: Record<string, string> = {};
+        data.forEach(item => map[item.key] = item.value);
+
+        setTestimonial(prev => ({
+          quote: map.testimonial_quote || prev.quote,
+          author: map.testimonial_author || prev.author,
+          batch: map.testimonial_batch || prev.batch,
+        }));
+      })
+      .catch(console.error);
+  }, []);
 
   return (
     <SectionBlock variant="white">
@@ -46,3 +64,4 @@ export function TestimonialSection() {
     </SectionBlock>
   );
 }
+

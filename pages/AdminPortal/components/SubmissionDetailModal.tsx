@@ -24,14 +24,13 @@ const SubmissionDetailModal: React.FC<SubmissionDetailModalProps> = ({ submissio
     const [adminNotes, setAdminNotes] = useState(submission.adminNotes || '');
     const [reviewStatus, setReviewStatus] = useState(submission.reviewStatus);
     const [audioSignedUrl, setAudioSignedUrl] = useState<string | null>(null);
-    const [videoSignedUrl, setVideoSignedUrl] = useState<string | null>(null);
     const [isLoadingMedia, setIsLoadingMedia] = useState(false);
 
     useEffect(() => {
         // Add/remove class to body to prevent scrolling when modal is open
         document.body.classList.add('overflow-hidden');
 
-        // Load signed URLs for audio and video
+        // Load signed URLs for audio
         loadMediaSignedUrls();
 
         return () => {
@@ -44,9 +43,6 @@ const SubmissionDetailModal: React.FC<SubmissionDetailModalProps> = ({ submissio
 
         if (submission.audioFileUrl) {
             paths.push(submission.audioFileUrl);
-        }
-        if (submission.videoFileUrl) {
-            paths.push(submission.videoFileUrl);
         }
 
         if (paths.length === 0) return;
@@ -82,10 +78,6 @@ const SubmissionDetailModal: React.FC<SubmissionDetailModalProps> = ({ submissio
 
             if (submission.audioFileUrl && data.signedUrls[submission.audioFileUrl]) {
                 setAudioSignedUrl(data.signedUrls[submission.audioFileUrl]);
-            }
-
-            if (submission.videoFileUrl && data.signedUrls[submission.videoFileUrl]) {
-                setVideoSignedUrl(data.signedUrls[submission.videoFileUrl]);
             }
 
         } catch (error) {
@@ -207,6 +199,10 @@ const SubmissionDetailModal: React.FC<SubmissionDetailModalProps> = ({ submissio
                         <DetailItem label="Roll Number" value={submission.rollNumber} />
                         <DetailItem label="Institution" value={institutionLabel} />
                         <DetailItem label="Batch Year" value={submission.batchYear} />
+                        {submission.designation && <DetailItem label="Designation" value={submission.designation} />}
+                        {submission.workPlace && <DetailItem label="Work Place" value={submission.workPlace} />}
+                        {submission.country && <DetailItem label="Country" value={submission.country} />}
+                        {submission.region && <DetailItem label="Region" value={submission.region} />}
                         <DetailItem label="Submitted On" value={new Date(submission.createdAt).toLocaleString()} />
                     </div>
 
@@ -239,25 +235,6 @@ const SubmissionDetailModal: React.FC<SubmissionDetailModalProps> = ({ submissio
                         </div>
                     )}
 
-                    {submission.videoFileUrl && (
-                        <div>
-                            <h3 className="text-base font-semibold text-slate-700 mb-2">🎥 Video Message</h3>
-                            {isLoadingMedia ? (
-                                <div className="flex items-center justify-center p-4 bg-slate-50 rounded-lg">
-                                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
-                                    <span className="ml-3 text-slate-600">Loading video...</span>
-                                </div>
-                            ) : videoSignedUrl ? (
-                                <video controls src={videoSignedUrl} className="w-full rounded-lg max-h-96" preload="metadata">
-                                    Your browser does not support the video element.
-                                </video>
-                            ) : (
-                                <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
-                                    Failed to load video file
-                                </div>
-                            )}
-                        </div>
-                    )}
 
                     {submission.imageFileUrls && submission.imageFileUrls.length > 0 && (
                         <div>

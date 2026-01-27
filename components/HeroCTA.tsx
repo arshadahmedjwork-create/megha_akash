@@ -2,8 +2,34 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/motionPresets";
 import campusImage from "@/assets/campus.jpg";
+import { useEffect, useState } from "react";
+import { contentService } from "@/services/contentService";
 
 export function HeroCTA() {
+  const [content, setContent] = useState({
+    badge: "60th Anniversary",
+    headline: "60 Years of St. Joseph's",
+    subheadline: "To commemorate our 60th milestone, we are releasing a heritage book to capture the history, memories, and stories of our incredible community. Your contribution is invaluable.",
+    ctaLabel: "Share Your Memory"
+  });
+
+  useEffect(() => {
+    contentService.getSiteContent(['hero_badge', 'hero_headline', 'hero_subheadline', 'hero_cta_label'])
+      .then(data => {
+        const updates: any = {};
+        data.forEach(item => {
+          if (item.key === 'hero_badge') updates.badge = item.value;
+          if (item.key === 'hero_headline') updates.headline = item.value;
+          if (item.key === 'hero_subheadline') updates.subheadline = item.value;
+          if (item.key === 'hero_cta_label') updates.ctaLabel = item.value;
+        });
+        if (Object.keys(updates).length > 0) {
+          setContent(prev => ({ ...prev, ...updates }));
+        }
+      })
+      .catch(console.error);
+  }, []);
+
   return (
     <section className="relative isolate overflow-hidden">
       {/* Background image */}
@@ -35,7 +61,7 @@ export function HeroCTA() {
             variants={fadeInUp}
           >
             <span className="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white/95 backdrop-blur-sm">
-              60th Anniversary
+              {content.badge}
             </span>
           </motion.div>
 
@@ -44,8 +70,7 @@ export function HeroCTA() {
             className="font-display text-[32px] font-bold tracking-tight text-white sm:text-[44px] md:text-[56px] leading-[1.15]"
             variants={fadeInUp}
           >
-            60 Years of St. Joseph's
-            <span className="block">– Share Your Story</span>
+            {content.headline}
           </motion.h1>
 
           {/* Divider */}
@@ -59,7 +84,7 @@ export function HeroCTA() {
             className="mx-auto max-w-prose text-base leading-relaxed text-white/85 sm:text-lg"
             variants={fadeInUp}
           >
-            To commemorate our 60th milestone, we are releasing a heritage book to capture the history, memories, and stories of our incredible community. Your contribution is invaluable.
+            {content.subheadline}
           </motion.p>
 
           {/* CTA */}
@@ -71,7 +96,7 @@ export function HeroCTA() {
               to="/alumni/submit"
               className="inline-flex items-center justify-center rounded-2xl bg-white px-8 py-4 text-sm font-semibold text-[hsl(220,75%,26%)] shadow-lg transition hover:bg-white/95 focus:outline-none focus:ring-2 focus:ring-white/70 focus:ring-offset-2 focus:ring-offset-[hsl(220,75%,26%)]"
             >
-              Share Your Memory
+              {content.ctaLabel}
             </Link>
           </motion.div>
 
