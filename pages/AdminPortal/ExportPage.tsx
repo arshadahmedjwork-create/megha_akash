@@ -3,7 +3,7 @@ import { getSubmissions, supabase } from '../../services/supabaseClient';
 import { INSTITUTION_OPTIONS } from '../../constants';
 import AdminNav from './components/AdminNav';
 import Spinner from '../../components/Spinner';
-import { Tilt } from 'react-tilt';
+import Tilt from 'react-parallax-tilt';
 
 interface ExportPageProps {
   onLogout: () => void;
@@ -241,7 +241,13 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
         </div>
 
         {/* Info Section with Vanilla Tilt */}
-        <Tilt className="Tilt" options={{ max: 15, scale: 1.02, speed: 400 }}>
+        <Tilt
+          tiltMaxAngleX={15}
+          tiltMaxAngleY={15}
+          scale={1.02}
+          transitionSpeed={400}
+          className="Tilt"
+        >
           <div className="bg-[#556B2F]/5 border border-[#556B2F]/20 rounded-lg p-6 shadow-md hover:shadow-lg transition-all">
             <h3 className="text-lg font-semibold font-serif text-[#3E4F22] mb-2">
               What's included in the export
