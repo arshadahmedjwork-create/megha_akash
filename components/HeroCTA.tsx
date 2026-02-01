@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
-import schoolBuilding from "@/assets/school-building.jpg";
-import heroVideo from "@/assets/hero-video.mp4";
+import schoolHeaderBg from "@/assets/school-header-bg.jpg";
 import { earnedCtaVariants } from "@/lib/monasticMotion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useEffect, useState } from "react";
@@ -46,16 +45,11 @@ export function HeroCTA() {
       {/* Background with Video & Gradual Blur */}
       <div className="absolute inset-0 z-0">
         <motion.div style={{ y }} className="w-full h-full">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
+          <img
+            src={schoolHeaderBg}
+            alt="St. Joseph's School Building"
             className="w-full h-full object-cover"
-          >
-            <source src={heroVideo} type="video/mp4" />
-            <img src={schoolBuilding} alt="St. Joseph's School Building" className="w-full h-full object-cover" />
-          </video>
+          />
         </motion.div>
 
         {/* Heritage Green Overlay & Gradual Blur */}

@@ -42,7 +42,7 @@ export function Navbar() {
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled
-        ? "bg-white/70 backdrop-blur-xl border-b border-white/30 shadow-sm"
+        ? "bg-[#F5F5DC]/30 backdrop-blur-xl border-b border-[#3E4F22]/10 shadow-sm"
         : "bg-transparent border-b border-transparent"
         }`}
     >
@@ -53,7 +53,7 @@ export function Navbar() {
             <img
               src={crest}
               alt="St. Joseph's crest"
-              className="h-8 w-8 lg:h-9 lg:w-9 object-contain"
+              className="h-10 w-auto lg:h-11 object-contain drop-shadow-sm"
             />
             <div className="hidden sm:block">
               <p className="font-display text-sm lg:text-base font-bold text-primary-deep leading-tight">
