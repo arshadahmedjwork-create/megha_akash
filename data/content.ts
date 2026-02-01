@@ -1,11 +1,11 @@
 export const content = {
   brand: {
     title: "St. Joseph's",
-    subtitle: "60 Years Legacy Portal",
+    subtitle: "AGE QUOD AGIS",
   },
   hero: {
     badge: "60th Anniversary",
-    headline: "Sixty Years. Singular Legacy.",
+    headline: "Live A Legacy\nLeave A Legacy.",
     subheadline: "A living archive of educators, alumni, and timeless heritage.",
     body: "To commemorate our 60th milestone, we are releasing a heritage book to capture the history, memories, and stories of our incredible community. Your contribution is invaluable.",
     ctaLabel: "Share Your Memory",

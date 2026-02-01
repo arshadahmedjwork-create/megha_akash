@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { contentService } from '../../services/contentService';
 import { SiteContent, GalleryItem } from '../../types';
 import AdminNav from './components/AdminNav';
-import { Save, Trash2, Plus, Layout, Quote, BookOpen, Megaphone, Film } from 'lucide-react';
+import { Save, Trash2, Plus, Layout, Quote, BookOpen, Megaphone, Film, Maximize2, X, Smartphone, Monitor, Grid, RotateCcw, Type, Palette } from 'lucide-react';
+import { HeroCTA } from '../../components/HeroCTA';
 import { toast } from 'sonner';
 import { supabase } from '../../services/supabaseClient';
 
@@ -23,9 +24,18 @@ export default function ContentPage({ onLogout }: { onLogout: () => void }) {
     // Gallery State Removed
     const [uploading, setUploading] = useState(false);
     const [fileToUpload, setFileToUpload] = useState<File | null>(null);
+    const [showPreview, setShowPreview] = useState(false);
+    const [previewDevice, setPreviewDevice] = useState<'desktop' | 'mobile'>('desktop');
+    const [showGrid, setShowGrid] = useState(true);
 
     // Content keys for each section
-    const heroKeys = ['hero_badge', 'hero_headline', 'hero_subheadline', 'hero_cta_label'];
+    const heroKeys = [
+        'hero_badge', 'hero_headline', 'hero_subheadline', 'hero_cta_label',
+        'hero_badge_x', 'hero_badge_y', 'hero_headline_x', 'hero_headline_y',
+        'hero_badge_x_mobile', 'hero_badge_y_mobile', 'hero_headline_x_mobile', 'hero_headline_y_mobile',
+        'hero_headline_size', 'hero_headline_spacing', 'hero_badge_size', 'hero_badge_spacing',
+        'hero_headline_size_mobile', 'hero_headline_spacing_mobile', 'hero_badge_size_mobile', 'hero_badge_spacing_mobile'
+    ];
     const legacyKeys = [
         'legacy_title_lead', 'legacy_title_typed', 'legacy_intro',
         'pillar_1_title', 'pillar_1_desc',
@@ -153,7 +163,7 @@ export default function ContentPage({ onLogout }: { onLogout: () => void }) {
         { id: 'testimonial', label: 'Testimonial', icon: <Quote size={18} /> },
     ];
 
-    const InputField = ({ label, fieldKey, placeholder, multiline = false }: { label: string; fieldKey: string; placeholder: string; multiline?: boolean }) => {
+    const InputField = ({ label, fieldKey, placeholder, multiline = false, type = "text" }: { label: string; fieldKey: string; placeholder: string; multiline?: boolean; type?: string }) => {
         // Helper to insert text at cursor position
         const insertText = (textToInsert: string) => {
             const input = document.getElementById(`input-${fieldKey}`) as HTMLInputElement | HTMLTextAreaElement;
@@ -218,7 +228,7 @@ export default function ContentPage({ onLogout }: { onLogout: () => void }) {
                 ) : (
                     <input
                         id={`input-${fieldKey}`}
-                        type="text"
+                        type={type}
                         className="w-full p-2 border rounded-md text-gray-900 font-mono text-sm"
                         value={content[fieldKey] || ''}
                         onChange={e => updateContent(fieldKey, e.target.value)}
@@ -265,11 +275,178 @@ export default function ContentPage({ onLogout }: { onLogout: () => void }) {
                 {activeTab === 'hero' && !isLoading && (
                     <div className="bg-white p-6 rounded-xl shadow-sm space-y-6 max-w-2xl">
                         <h2 className="text-lg font-semibold text-gray-800 mb-4">Hero Section</h2>
-                        <InputField label="Badge Text" fieldKey="hero_badge" placeholder="e.g. 60th Anniversary" />
-                        <InputField label="Headline" fieldKey="hero_headline" placeholder="e.g. 60 Years of St. Joseph's" />
-                        <InputField label="Subheadline" fieldKey="hero_subheadline" placeholder="e.g. To commemorate our 60th milestone..." multiline />
-                        <InputField label="CTA Button Label" fieldKey="hero_cta_label" placeholder="e.g. Share Your Memory" />
+
+                        <div className="space-y-4 border-b pb-4">
+                            <h3 className="font-medium text-gray-700">Content</h3>
+                            <InputField label="Badge Text" fieldKey="hero_badge" placeholder="e.g. 60th Anniversary" />
+                            <InputField label="Headline" fieldKey="hero_headline" placeholder="e.g. 60 Years of St. Joseph's" />
+                            <InputField label="Subheadline" fieldKey="hero_subheadline" placeholder="e.g. To commemorate our 60th milestone..." multiline />
+                            <InputField label="CTA Button Label" fieldKey="hero_cta_label" placeholder="e.g. Share Your Memory" />
+                        </div>
+
+                        <div className="space-y-4 pt-2">
+                            <div className="flex justify-between items-center">
+                                <h3 className="font-medium text-gray-700">Positioning Adjustments (Pixels)</h3>
+                                <button
+                                    onClick={() => setShowPreview(true)}
+                                    className="flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800"
+                                >
+                                    <Maximize2 size={16} /> Open Live Preview
+                                </button>
+                            </div>
+                            <div className="grid grid-cols-2 gap-4">
+                                <InputField label="Badge X Offset" fieldKey="hero_badge_x" placeholder="0" />
+                                <InputField label="Badge Y Offset" fieldKey="hero_badge_y" placeholder="0" />
+                                <InputField label="Headline X Offset" fieldKey="hero_headline_x" placeholder="0" />
+                                <InputField label="Headline Y Offset" fieldKey="hero_headline_y" placeholder="0" />
+                            </div>
+                            <p className="text-xs text-gray-500">
+                                Use positive/negative numbers to move elements. X = Horizontal (Right/Left), Y = Vertical (Down/Up).
+                            </p>
+                        </div>
+
                         <SaveButton onClick={() => saveSection(heroKeys, 'Hero section')} />
+                    </div>
+                )}
+
+                {/* Live Preview Modal */}
+                {showPreview && (
+                    <div className="fixed inset-0 z-50 bg-black/95 flex flex-col">
+                        {/* Toolbar */}
+                        <div className="flex items-center justify-between px-6 py-4 bg-gray-900 border-b border-gray-800">
+                            <div className="flex items-center gap-4">
+                                <h2 className="text-white font-medium mr-4">Live Preview</h2>
+
+                                <div className="flex bg-gray-800 rounded-lg p-1">
+                                    <button
+                                        onClick={() => setPreviewDevice('desktop')}
+                                        className={`p-2 rounded-md transition-colors ${previewDevice === 'desktop' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:text-white'}`}
+                                        title="Desktop View"
+                                    >
+                                        <Monitor size={20} />
+                                    </button>
+                                    <button
+                                        onClick={() => setPreviewDevice('mobile')}
+                                        className={`p-2 rounded-md transition-colors ${previewDevice === 'mobile' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:text-white'}`}
+                                        title="Mobile View"
+                                    >
+                                        <Smartphone size={20} />
+                                    </button>
+                                </div>
+
+                                <button
+                                    onClick={() => setShowGrid(!showGrid)}
+                                    className={`p-2 rounded-md transition-colors ${showGrid ? 'bg-blue-900/50 text-blue-400 border border-blue-800' : 'bg-gray-800 text-gray-400 hover:text-white'}`}
+                                    title="Toggle Alignment Grid"
+                                >
+                                    <Grid size={20} />
+                                </button>
+                            </div>
+
+                            <div className="flex items-center gap-4">
+                                <button
+                                    onClick={() => {
+                                        const suffix = previewDevice === 'mobile' ? '_mobile' : '';
+                                        updateContent(`hero_badge_x${suffix}`, '0');
+                                        updateContent(`hero_badge_y${suffix}`, '0');
+                                        updateContent(`hero_headline_x${suffix}`, '0');
+                                        updateContent(`hero_headline_y${suffix}`, '0');
+                                        toast.info(`Reset ${previewDevice} positions`);
+                                    }}
+                                    className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white text-sm"
+                                >
+                                    <RotateCcw size={16} /> Reset Positions
+                                </button>
+                                <button
+                                    onClick={() => setShowPreview(false)}
+                                    className="p-2 rounded-full hover:bg-gray-800 text-gray-400 hover:text-white transition-colors"
+                                >
+                                    <X size={24} />
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Split View: Preview + Controls */}
+                        <div className="flex-1 flex overflow-hidden">
+                            {/* Preview Area */}
+                            <div className="flex-1 overflow-auto bg-black flex items-center justify-center p-8 relative">
+                                <div
+                                    className={`relative transition-all duration-300 bg-white overflow-hidden shadow-2xl ${previewDevice === 'mobile'
+                                        ? 'w-[375px] h-[812px] rounded-[40px] border-[12px] border-gray-800'
+                                        : 'w-full h-full rounded-none'
+                                        }`}
+                                >
+                                    {/* Grid Overlay */}
+                                    {showGrid && (
+                                        <div className="absolute inset-0 z-[100] pointer-events-none opacity-30">
+                                            <div className="absolute inset-0 flex items-center justify-center">
+                                                <div className="w-px h-full bg-cyan-400 shadow-[0_0_2px_#22d3ee]"></div>
+                                                <div className="h-px w-full bg-cyan-400 shadow-[0_0_2px_#22d3ee] absolute"></div>
+                                            </div>
+                                            <div className="w-full h-full" style={{ backgroundImage: 'radial-gradient(circle, #22d3ee 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
+                                        </div>
+                                    )}
+
+                                    {/* Render HeroCTA in preview mode */}
+                                    <HeroCTA
+                                        previewMode={true}
+                                        previewContent={content}
+                                        forceMobile={previewDevice === 'mobile'}
+                                        onElementChange={(key, value) => {
+                                            updateContent(`hero_${key}`, value.toString());
+                                        }}
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Styling Sidebar */}
+                            <div className="w-80 bg-gray-900 border-l border-gray-800 p-6 overflow-y-auto space-y-8">
+                                <div>
+                                    <div className="flex items-center gap-2 text-white mb-4">
+                                        <Type size={18} className="text-blue-400" />
+                                        <h3 className="font-medium">Typography ({previewDevice})</h3>
+                                    </div>
+
+                                    <div className="space-y-6">
+                                        {/* Headline Controls */}
+                                        <div className="space-y-3">
+                                            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Headline</label>
+                                            <InputField
+                                                label="Font Size (px)"
+                                                fieldKey={`hero_headline_size${previewDevice === 'mobile' ? '_mobile' : ''}`}
+                                                placeholder={previewDevice === 'mobile' ? "48" : "96"}
+                                                type="number"
+                                            />
+                                            <InputField
+                                                label="Letter Spacing (px)"
+                                                fieldKey={`hero_headline_spacing${previewDevice === 'mobile' ? '_mobile' : ''}`}
+                                                placeholder="-2"
+                                                type="number"
+                                            />
+                                        </div>
+
+                                        <div className="h-px bg-gray-800" />
+
+                                        {/* Badge Controls */}
+                                        <div className="space-y-3">
+                                            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Badge</label>
+                                            <InputField
+                                                label="Font Size (px)"
+                                                fieldKey={`hero_badge_size${previewDevice === 'mobile' ? '_mobile' : ''}`}
+                                                placeholder="14"
+                                                type="number"
+                                            />
+                                            <InputField
+                                                label="Letter Spacing (px)"
+                                                fieldKey={`hero_badge_spacing${previewDevice === 'mobile' ? '_mobile' : ''}`}
+                                                placeholder="2"
+                                                type="number"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 )}
 
