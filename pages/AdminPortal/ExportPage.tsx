@@ -3,6 +3,7 @@ import { getSubmissions, supabase } from '../../services/supabaseClient';
 import { INSTITUTION_OPTIONS } from '../../constants';
 import AdminNav from './components/AdminNav';
 import Spinner from '../../components/Spinner';
+import { Tilt } from 'react-tilt';
 
 interface ExportPageProps {
   onLogout: () => void;
@@ -12,12 +13,12 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
   const [isExporting, setIsExporting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
-  
+
   // Filters
   const [filterStatus, setFilterStatus] = useState<string>('');
   const [filterInstitution, setFilterInstitution] = useState<string>('');
   const [filterYear, setFilterYear] = useState<string>('');
-  
+
   // Stats
   const [totalSubmissions, setTotalSubmissions] = useState(0);
   const [isLoadingStats, setIsLoadingStats] = useState(true);
@@ -69,7 +70,8 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.error || 'Export failed');
+        console.log('Export Error Data:', errorData); // DEBUG
+        throw new Error(errorData.error || errorData.message || 'Export failed');
       }
 
       // Download the ZIP file
@@ -93,33 +95,33 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
   };
 
   return (
-    <div className="bg-slate-100 min-h-screen">
+    <div className="bg-background min-h-screen text-[#3E4F22]">
       <AdminNav onLogout={onLogout} />
 
       <main className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Export Submissions</h1>
-          <p className="mt-1 text-sm text-gray-600">
+          <h1 className="text-3xl font-bold font-serif text-[#3E4F22]">Export Submissions</h1>
+          <p className="mt-1 text-sm text-[#556B2F]">
             Download submissions as a ZIP file with CSV and media files
           </p>
         </div>
 
         {/* Stats Card */}
-        <div className="bg-white shadow rounded-lg p-6 mb-6">
+        <div className="bg-white/80 backdrop-blur-sm shadow rounded-lg p-6 mb-6 border border-[#556B2F]/20">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Total Submissions</p>
+              <p className="text-sm text-[#556B2F]">Total Submissions</p>
               {isLoadingStats ? (
                 <div className="mt-1">
                   <Spinner />
                 </div>
               ) : (
-                <p className="text-3xl font-bold text-gray-900">{totalSubmissions}</p>
+                <p className="text-3xl font-bold text-[#3E4F22]">{totalSubmissions}</p>
               )}
             </div>
-            <div className="bg-blue-100 rounded-full p-3">
+            <div className="bg-[#556B2F]/10 rounded-full p-3">
               <svg
-                className="w-8 h-8 text-blue-600"
+                className="w-8 h-8 text-[#556B2F]"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -136,24 +138,24 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
         </div>
 
         {/* Export Options */}
-        <div className="bg-white shadow rounded-lg p-6 mb-6">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Filter Options</h2>
+        <div className="bg-white/80 backdrop-blur-sm shadow rounded-lg p-6 mb-6 border border-[#556B2F]/20">
+          <h2 className="text-xl font-semibold font-serif text-[#3E4F22] mb-4">Filter Options</h2>
 
           {error && (
-            <div className="mb-4 rounded-md bg-red-50 p-4">
+            <div className="mb-4 rounded-md bg-red-50 p-4 border border-red-200">
               <p className="text-sm text-red-800">{error}</p>
             </div>
           )}
 
           {success && (
-            <div className="mb-4 rounded-md bg-green-50 p-4">
+            <div className="mb-4 rounded-md bg-green-50 p-4 border border-green-200">
               <p className="text-sm text-green-800">{success}</p>
             </div>
           )}
 
           <div className="space-y-4">
             <div>
-              <label htmlFor="status" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="status" className="block text-sm font-medium text-[#3E4F22]">
                 Review Status
               </label>
               <select
@@ -161,7 +163,7 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
                 value={filterStatus}
                 onChange={(e) => setFilterStatus(e.target.value)}
                 disabled={isExporting}
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100"
+                className="mt-1 block w-full px-3 py-2 border border-[#556B2F]/30 rounded-md shadow-sm focus:ring-[#556B2F] focus:border-[#556B2F] disabled:bg-gray-100 bg-white"
               >
                 <option value="">All Statuses</option>
                 <option value="pending">Pending</option>
@@ -172,7 +174,7 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
             </div>
 
             <div>
-              <label htmlFor="institution" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="institution" className="block text-sm font-medium text-[#3E4F22]">
                 Institution
               </label>
               <select
@@ -180,7 +182,7 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
                 value={filterInstitution}
                 onChange={(e) => setFilterInstitution(e.target.value)}
                 disabled={isExporting}
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100"
+                className="mt-1 block w-full px-3 py-2 border border-[#556B2F]/30 rounded-md shadow-sm focus:ring-[#556B2F] focus:border-[#556B2F] disabled:bg-gray-100 bg-white"
               >
                 <option value="">All Institutions</option>
                 {INSTITUTION_OPTIONS.map((opt) => (
@@ -192,7 +194,7 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
             </div>
 
             <div>
-              <label htmlFor="year" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="year" className="block text-sm font-medium text-[#3E4F22]">
                 Batch Year
               </label>
               <input
@@ -202,14 +204,14 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
                 onChange={(e) => setFilterYear(e.target.value)}
                 disabled={isExporting}
                 placeholder="e.g., 2010"
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100"
+                className="mt-1 block w-full px-3 py-2 border border-[#556B2F]/30 rounded-md shadow-sm focus:ring-[#556B2F] focus:border-[#556B2F] disabled:bg-gray-100 bg-white"
               />
             </div>
 
             <button
               onClick={handleExport}
               disabled={isExporting}
-              className="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-blue-400 disabled:cursor-not-allowed"
+              className="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-[#F5F5DC] bg-[#556B2F] hover:bg-[#3E4F22] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#556B2F] disabled:bg-[#556B2F]/50 disabled:cursor-not-allowed transition-colors"
             >
               {isExporting ? (
                 <>
@@ -238,21 +240,23 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
           </div>
         </div>
 
-        {/* Info Section */}
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-          <h3 className="text-lg font-semibold text-blue-900 mb-2">
-            📦 What's included in the export
-          </h3>
-          <ul className="space-y-2 text-sm text-blue-800">
-            <li>• <strong>submissions.csv</strong> - All submission data in CSV format</li>
-            <li>• <strong>submission-[id]/</strong> - Folders for each submission containing:</li>
-            <li className="ml-6">- message.txt - The memory text</li>
-            <li className="ml-6">- audio.webm - Audio recording (if available)</li>
-            <li className="ml-6">- video.mp4 - Video recording (if available)</li>
-            <li className="mt-3">• All media files are downloaded from Supabase Storage</li>
-            <li>• Files are streamed directly to ZIP without temp storage</li>
-          </ul>
-        </div>
+        {/* Info Section with Vanilla Tilt */}
+        <Tilt className="Tilt" options={{ max: 15, scale: 1.02, speed: 400 }}>
+          <div className="bg-[#556B2F]/5 border border-[#556B2F]/20 rounded-lg p-6 shadow-md hover:shadow-lg transition-all">
+            <h3 className="text-lg font-semibold font-serif text-[#3E4F22] mb-2">
+              What's included in the export
+            </h3>
+            <ul className="space-y-2 text-sm text-[#556B2F]">
+              <li>• <strong>submissions.csv</strong> - All submission data in CSV format</li>
+              <li>• <strong>submission-[id]/</strong> - Folders for each submission containing:</li>
+              <li className="ml-6">- message.txt - The memory text</li>
+              <li className="ml-6">- audio.webm - Audio recording (if available)</li>
+              <li className="ml-6">- video.mp4 - Video recording (if available)</li>
+              <li className="mt-3">• All media files are downloaded from Supabase Storage</li>
+              <li>• Files are streamed directly to ZIP without temp storage</li>
+            </ul>
+          </div>
+        </Tilt>
       </main>
     </div>
   );

@@ -31,6 +31,7 @@ const SubmissionsPage: React.FC<SubmissionsPageProps> = ({ onLogout }) => {
     setError(null);
     try {
       const data = await getSubmissions();
+      console.log("Raw Submissions Data:", data);
       const mappedData: AlumniSubmission[] = data.map((row: any) => ({
         id: row.id,
         createdAt: row.created_at,
@@ -48,6 +49,11 @@ const SubmissionsPage: React.FC<SubmissionsPageProps> = ({ onLogout }) => {
         consentGiven: row.consent_given,
         reviewStatus: row.review_status as ReviewStatus,
         adminNotes: row.admin_notes,
+        instagram: row.instagram,
+        designation: row.designation,
+        workPlace: row.work_place,
+        country: row.country,
+        region: row.region,
       }));
       setSubmissions(mappedData);
     } catch (err: any) {
@@ -157,7 +163,7 @@ const SubmissionsPage: React.FC<SubmissionsPageProps> = ({ onLogout }) => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Name, email, roll number..."
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-[#556B2F] focus:border-[#556B2F]"
               />
             </div>
 
@@ -168,7 +174,7 @@ const SubmissionsPage: React.FC<SubmissionsPageProps> = ({ onLogout }) => {
               <select
                 value={filterStatus}
                 onChange={(e) => setFilterStatus(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-[#556B2F] focus:border-[#556B2F]"
               >
                 <option value="">All Statuses</option>
                 <option value="pending">Pending</option>
@@ -185,7 +191,7 @@ const SubmissionsPage: React.FC<SubmissionsPageProps> = ({ onLogout }) => {
               <select
                 value={filterInstitution}
                 onChange={(e) => setFilterInstitution(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-[#556B2F] focus:border-[#556B2F]"
               >
                 <option value="">All Institutions</option>
                 {INSTITUTION_OPTIONS.map((opt) => (
@@ -205,7 +211,7 @@ const SubmissionsPage: React.FC<SubmissionsPageProps> = ({ onLogout }) => {
                 value={filterYear}
                 onChange={(e) => setFilterYear(e.target.value)}
                 placeholder="e.g., 2010"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-[#556B2F] focus:border-[#556B2F]"
               />
             </div>
           </div>
@@ -286,7 +292,7 @@ const SubmissionsPage: React.FC<SubmissionsPageProps> = ({ onLogout }) => {
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                         <button
                           onClick={() => setSelectedSubmission(submission)}
-                          className="text-blue-600 hover:text-blue-900 mr-4"
+                          className="text-[#556B2F] hover:text-[#3A4630] mr-4"
                         >
                           View Details
                         </button>

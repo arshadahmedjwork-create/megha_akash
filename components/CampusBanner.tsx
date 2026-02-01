@@ -9,6 +9,7 @@ import { fadeInUp, staggerContainer } from "@/lib/motionPresets";
 import { Button } from "@/components/Button";
 import campusImage from "@/assets/campus.jpg";
 import { contentService } from "@/services/contentService";
+import { FormattedText } from "@/components/FormattedText";
 
 export function CampusBanner() {
   const reducedMotion = useReducedMotion();
@@ -72,14 +73,14 @@ export function CampusBanner() {
           </h2>
         </motion.div>
 
-        <motion.p
-          className="mt-4 text-white/80 max-w-sm text-sm md:text-base"
+        <motion.div
+          className="mt-4 text-white/80 max-w-sm text-sm md:text-base mx-auto"
           initial={{ opacity: 0, y: 12 }}
           animate={isImageInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: 0.5, delay: 0.15 }}
         >
-          {content.campusBanner.overlay}
-        </motion.p>
+          <FormattedText text={content.campusBanner.overlay} as="p" />
+        </motion.div>
       </div>
 
       {/* CTA Section with reduced opacity overlay */}
@@ -99,12 +100,12 @@ export function CampusBanner() {
             {ctaContent.title}
           </motion.h3>
 
-          <motion.p
+          <motion.div
             variants={fadeInUp}
             className="mt-4 text-white/70 max-w-md mx-auto text-sm md:text-base"
           >
-            {ctaContent.subtitle}
-          </motion.p>
+            <FormattedText text={ctaContent.subtitle} as="p" />
+          </motion.div>
 
           <motion.div variants={fadeInUp} className="mt-8">
             <Link to="/alumni/submit">

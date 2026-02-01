@@ -1,97 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* St. Joseph's Educational Society Design System
-   60/30/10 Color Ratio - All colors in HSL format
-*/
+/* St. Joseph's Alumni Portal Design System
+   Sacred · Monastic · Archival · Timeless
+   All colors in HSL format */
 
 @layer base {
   :root {
-    /* Primary Blue (60%) */
-    --primary: 224 84% 55%;
-    --primary-deep: 224 80% 34%;
-    --primary-soft: 224 100% 97%;
-    --primary-foreground: 0 0% 100%;
+    /* Primary Backgrounds */
+    --background: 38 35% 85%;
+    /* Porcelain Mist #E6DBC9 (User Requested) */
+    --background-mist: 38 35% 83%;
+    /* Slightly darker variance for mist */
 
-    /* Neutral Whites (30%) */
-    --background: 0 0% 100%;
-    --foreground: 220 53% 8%;
-    --surface: 0 0% 100%;
-    --surface-soft: 224 33% 98%;
-    --border: 224 30% 92%;
+    /* Foreground */
+    --foreground: 75 17% 20%;
+    /* Dark olive for text */
 
-    /* Accent Gold (10%) */
-    --accent: 43 74% 52%;
-    --accent-foreground: 224 80% 34%;
+    /* Card surfaces */
+    --card: 38 35% 85%;
+    --card-foreground: 75 17% 20%;
 
-    /* Text */
-    --text-primary: 220 53% 8%;
-    --text-secondary: 215 16% 34%;
+    /* Popover */
+    --popover: 38 35% 85%;
+    --popover-foreground: 75 17% 20%;
 
-    /* UI Elements */
-    --card: 0 0% 100%;
-    --card-foreground: 220 53% 8%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 53% 8%;
-    --secondary: 224 100% 97%;
-    --secondary-foreground: 224 80% 34%;
-    --muted: 224 33% 98%;
-    --muted-foreground: 215 16% 34%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
+    /* Growth & Legacy Greens (30-40%) */
+    --primary: 85 18% 23%;
+    /* Deep Olive #3A4630 */
+    --primary-foreground: 38 35% 85%;
 
-    /* Borders & Rings */
-    --input: 224 30% 92%;
-    --ring: 43 74% 52%;
+    --secondary: 80 14% 16%;
+    /* Moss #2E3320 */
+    --secondary-foreground: 38 35% 85%;
 
-    /* Radius */
-    --radius: 0.875rem;
+    /* Muted surfaces */
+    --muted: 38 35% 83%;
+    --muted-foreground: 80 10% 40%;
 
-    /* Shadows */
-    --shadow-sm: 0 1px 2px hsla(220, 53%, 8%, 0.06);
-    --shadow-md: 0 8px 24px hsla(220, 53%, 8%, 0.08);
-    --shadow-lg: 0 12px 32px hsla(220, 53%, 8%, 0.12);
+    /* Accent - Sage */
+    --accent: 85 15% 48%;
+    /* Sage #808F69 */
+    --accent-foreground: 38 35% 85%;
 
-    /* Sidebar (inherited) */
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 224 84% 55%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 224 100% 97%;
-    --sidebar-accent-foreground: 224 84% 55%;
-    --sidebar-border: 224 30% 92%;
-    --sidebar-ring: 224 84% 55%;
+    /* Olive Drab */
+    --olive-drab: 82 16% 53%;
+    /* #8A9A73 */
+
+    /* Authority Accents (≤10%) */
+    --authority: 25 22% 56%;
+    /* Desert Rock #A48D78 */
+    --authority-foreground: 38 35% 85%;
+
+    --sandstone: 30 26% 72%;
+    /* Soft Sandstone #CBB9A4 */
+
+    /* System colors */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 38 35% 85%;
+
+    --border: 85 15% 48% / 0.2;
+    --input: 85 15% 48% / 0.2;
+    --ring: 85 18% 23%;
+
+    --radius: 0.25rem;
+
+    /* Glassmorphism */
+    --glass-bg: 38 35% 85% / 0.08;
+    --glass-border: 85 15% 48% / 0.2;
+    --glass-shadow: 85 18% 23% / 0.05;
+
+    /* Typography */
+    --font-serif: 'Merriweather', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+
+    /* Sidebar (keeping for compatibility) */
+    --sidebar-background: 38 35% 85%;
+    --sidebar-foreground: 75 17% 20%;
+    --sidebar-primary: 85 18% 23%;
+    --sidebar-primary-foreground: 38 35% 85%;
+    --sidebar-accent: 85 15% 48%;
+    --sidebar-accent-foreground: 38 35% 85%;
+    --sidebar-border: 85 15% 48% / 0.2;
+    --sidebar-ring: 85 18% 23%;
   }
 
   .dark {
-    --background: 220 53% 8%;
-    --foreground: 0 0% 100%;
-    --card: 220 53% 12%;
-    --card-foreground: 0 0% 100%;
-    --popover: 220 53% 12%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 224 84% 60%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 224 32% 20%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 224 32% 20%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 43 74% 52%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 224 32% 20%;
-    --input: 224 32% 20%;
-    --ring: 43 74% 52%;
-    --sidebar-background: 220 53% 10%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 224 84% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 224 32% 20%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 224 32% 20%;
-    --sidebar-ring: 224 84% 60%;
+    /* Keep light mode - this is an archival heritage site */
+    --background: 38 35% 85%;
+    --foreground: 75 17% 20%;
   }
 }
 
@@ -104,17 +104,107 @@
     scroll-behavior: smooth;
   }
 
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-display;
+  body {
+    @apply bg-background text-foreground antialiased min-h-screen flex flex-col;
+    font-family: var(--font-sans);
+  }
+
+  #root {
+    @apply flex-1 flex flex-col;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    @apply font-normal tracking-tight;
+  }
+
+  blockquote {
+    font-family: var(--font-serif);
+    @apply italic;
+  }
+}
+
+@layer components {
+
+  /* Heritage Button Variants */
+  .btn-heritage-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border-radius: 999px;
+  }
+
+  .btn-heritage-primary:hover {
+    box-shadow: 0 0 20px hsl(var(--accent) / 0.3);
+    transform: translateY(-1px);
+  }
+
+  .btn-heritage-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300;
+    background: transparent;
+    color: hsl(var(--secondary));
+    border: 1px solid hsl(var(--secondary));
+    border-radius: 999px;
+  }
+
+  .btn-heritage-secondary:hover {
+    background: hsl(var(--muted));
+  }
+
+  /* Pillar Cards */
+  .pillar-card {
+    @apply p-8 transition-all duration-300;
+    background: hsl(var(--background));
+    border: 1px solid hsl(var(--accent) / 0.15);
+    border-radius: var(--radius);
+  }
+
+  .pillar-card:hover {
+    box-shadow: 0 8px 30px hsl(var(--accent) / 0.12);
+    transform: translateY(-4px);
+  }
+
+  /* Divider */
+  .heritage-divider {
+    @apply w-24 h-px mx-auto;
+    background: hsl(var(--sandstone));
+  }
+
+  /* Container */
+  .heritage-container {
+    @apply max-w-7xl mx-auto px-6 md:px-8;
+  }
+
+  /* Quote styling */
+  .heritage-quote {
+    font-family: var(--font-serif);
+    @apply text-2xl md:text-3xl lg:text-4xl leading-relaxed;
+    color: hsl(var(--foreground));
+  }
+
+  .quote-attribution {
+    @apply text-sm tracking-wide;
+    color: hsl(var(--authority));
   }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+
+  /* Hero overlay from heritage-chronicle */
+  .hero-overlay {
+    background: linear-gradient(to bottom,
+        hsl(210 30% 20% / 0.7) 0%,
+        hsl(210 40% 15% / 0.85) 100%);
   }
 }

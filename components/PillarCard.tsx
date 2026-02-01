@@ -1,5 +1,7 @@
+import React from 'react';
 import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/motionPresets";
+import { FormattedText } from "@/components/FormattedText";
 
 interface PillarCardProps {
   title: string;
@@ -18,16 +20,19 @@ export function PillarCard({ title, description, icon }: PillarCardProps) {
       <div className="w-12 h-12 rounded-full bg-primary-soft flex items-center justify-center mb-4">
         {icon}
       </div>
-      
+
       {/* Content */}
       <h3 className="font-display text-lg font-semibold text-primary-deep mb-2 relative inline-block">
         {title}
         {/* Animated underline */}
         <span className="absolute bottom-0 left-0 h-0.5 bg-primary w-0 group-hover:w-full transition-all duration-300 ease-out" />
       </h3>
-      <p className="text-sm text-text-secondary leading-relaxed">
-        {description}
-      </p>
+
+      <FormattedText
+        text={description}
+        as="p"
+        className="text-sm text-text-secondary leading-relaxed"
+      />
     </motion.div>
   );
 }

@@ -385,7 +385,8 @@ serve(async (req: Request) => {
         designation: parsedFormData.designation || null,
         work_place: parsedFormData.workPlace || null,
         country: parsedFormData.country || null,
-        region: parsedFormData.region || null
+        region: parsedFormData.region || null,
+        instagram: parsedFormData.instagram || null
       };
 
       const { data, error } = await supabase

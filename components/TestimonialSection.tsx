@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { SectionBlock } from "@/components/SectionBlock";
+import { FormattedText } from "@/components/FormattedText";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { fadeInUp } from "@/lib/motionPresets";
 import { contentService } from "@/services/contentService";
@@ -51,7 +52,7 @@ export function TestimonialSection() {
           variants={fadeInUp}
           className="font-display text-lg lg:text-xl text-primary-deep leading-relaxed -mt-4"
         >
-          {testimonial.quote}
+          <FormattedText text={testimonial.quote} />
         </motion.blockquote>
 
         {/* Author */}

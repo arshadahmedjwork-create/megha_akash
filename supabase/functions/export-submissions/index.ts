@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.48.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.0";
 import JSZip from "https://esm.sh/jszip@3.10.1";
 
 const corsHeaders = {
@@ -9,29 +9,9 @@ const corsHeaders = {
   "Access-Control-Max-Age": "86400",
 };
 
-/**
- * Export Submissions as ZIP
- * 
- * Structure:
- * export.zip
- * ├── submissions.csv
- * ├── submission-<id>/
- * │   ├── message.txt
- * │   ├── audio.webm
- * │   ├── video.mp4
- * 
- * SECURITY:
- * - Only admins can export
- * - Uses service role to access private storage
- * - Generates signed URLs internally (not exposed)
- */
 serve(async (req: Request) => {
-  // Handle CORS preflight
   if (req.method === "OPTIONS") {
-    return new Response(null, {
-      status: 200,
-      headers: corsHeaders
-    });
+    return new Response(null, { status: 200, headers: corsHeaders });
   }
 
   try {
@@ -46,58 +26,34 @@ serve(async (req: Request) => {
       );
     }
 
-    // Parse request body or query params if GET (but this is usually POST/GET)
-    // For GET requests, we can't extract body, so we rely on headers mainly.
-    // The previous code tried `req.json()` which fails on GET. 
-    // Let's assume params are in URL search params if it's a GET, or JSON if POST.
-
-    let filters: any = {};
-    let submissionIds: string[] | null = null;
-
     // Extract token
     const authHeader = req.headers.get("Authorization");
-    const xSupabaseAuth = req.headers.get("X-Supabase-Auth");
-    let token = authHeader?.replace(/^Bearer\s+/i, "") || xSupabaseAuth?.replace(/^Bearer\s+/i, "");
-
-    // If query params are present, try to use them
-    const url = new URL(req.url);
-    if (!token && url.searchParams.has("token")) {
-      token = url.searchParams.get("token") || undefined;
-    }
-
-    // Extract filters from URL params
-    const institution = url.searchParams.get("institution");
-    const batchYear = url.searchParams.get("batchYear");
-    const reviewStatus = url.searchParams.get("reviewStatus");
-
-    if (institution) filters.institution = institution;
-    if (batchYear) filters.batch_year = batchYear;
-    if (reviewStatus) filters.review_status = reviewStatus;
-
-    if (!token) {
+    if (!authHeader) {
       return new Response(
         JSON.stringify({ error: "Missing authorization" }),
         { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    // 1. Robust Auth Verification (Anon Client)
-    const supabaseUserClient = createClient(supabaseUrl, supabaseAnonKey, {
-      global: { headers: { Authorization: `Bearer ${token}` } },
-      auth: { persistSession: false }
-    });
+    // 1. Verify User & Admin Status using Service Role (Bypassing Anon issues)
+    const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey);
 
-    const { data: { user }, error: authError } = await supabaseUserClient.auth.getUser();
+    const token = authHeader.replace(/^Bearer\s+/i, "");
+
+    const { data: { user }, error: authError } = await supabaseAdmin.auth.getUser(token);
 
     if (authError || !user) {
+      console.error("Auth error:", authError);
       return new Response(
-        JSON.stringify({ error: "Invalid authorization token" }),
+        JSON.stringify({
+          error: "Invalid authorization token",
+          details: authError?.message || "User not found"
+        }),
         { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    // 2. Admin Check (Service Role)
-    const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey);
+    // 2. Admin Role Check
     const { data: adminProfile, error: adminError } = await supabaseAdmin
       .from("admin_profiles")
       .select("role")
@@ -110,6 +66,17 @@ serve(async (req: Request) => {
         { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
+
+    // Filters and Logic
+    let filters: any = {};
+    const url = new URL(req.url);
+    const institution = url.searchParams.get("institution");
+    const batchYear = url.searchParams.get("batchYear");
+    const reviewStatus = url.searchParams.get("reviewStatus");
+
+    if (institution) filters.institution = institution;
+    if (batchYear) filters.batch_year = batchYear;
+    if (reviewStatus) filters.review_status = reviewStatus;
 
     console.log("Exporting submissions for admin:", user.email, filters);
 
@@ -139,9 +106,7 @@ serve(async (req: Request) => {
 
     console.log(`Processing ${submissions.length} submissions for export`);
 
-    // 4. Generate ZIP with CSV and Text
-    // NOTE: We do NOT download media files to avoid Lambda OOM (503 errors).
-    // Instead we generate Signed URLs associated with the media.
+    // 4. Generate ZIP
     const zip = new JSZip();
 
     const csvHeaders = [
@@ -154,17 +119,51 @@ serve(async (req: Request) => {
     const csvRows = [];
 
     for (const sub of submissions) {
-      // Generate signed URLs if paths exist
+      // Create a safe folder name: "FirstName_LastName_ID"
+      const safeName = (sub.full_name || 'Anonymous').trim().replace(/[^a-z0-9]+/gi, '_');
+      const folderName = `${safeName}_${sub.id.substring(0, 5)}`;
+
       let audioLink = "";
       let videoLink = "";
 
       if (sub.audio_path) {
         const { data } = await supabaseAdmin.storage.from('alumni-audio').createSignedUrl(sub.audio_path, 604800); // 7 days
         audioLink = data?.signedUrl || "Error generating link";
+
+        try {
+          const { data: audioData, error: audioError } = await supabaseAdmin.storage
+            .from('alumni-audio')
+            .download(sub.audio_path);
+
+          if (audioData) {
+            const ext = sub.audio_path.split('.').pop() || 'webm';
+            zip.file(`${folderName}/audio.${ext}`, audioData);
+          } else if (audioError) {
+            zip.file(`${folderName}/audio_error.txt`, `Failed to download audio: ${audioError.message}`);
+          }
+        } catch (e) {
+          console.error(`Exception downloading audio for ${sub.id}`, e);
+        }
       }
+
       if (sub.video_path) {
         const { data } = await supabaseAdmin.storage.from('alumni-videos').createSignedUrl(sub.video_path, 604800); // 7 days
         videoLink = data?.signedUrl || "Error generating link";
+
+        try {
+          const { data: videoData, error: videoError } = await supabaseAdmin.storage
+            .from('alumni-videos')
+            .download(sub.video_path);
+
+          if (videoData) {
+            const ext = sub.video_path.split('.').pop() || 'mp4';
+            zip.file(`${folderName}/video.${ext}`, videoData);
+          } else if (videoError) {
+            zip.file(`${folderName}/video_error.txt`, `Failed to download video: ${videoError.message}`);
+          }
+        } catch (e) {
+          console.error(`Exception downloading video for ${sub.id}`, e);
+        }
       }
 
       csvRows.push([
@@ -177,7 +176,7 @@ serve(async (req: Request) => {
         sub.date_of_birth,
         sub.email,
         sub.phone || "",
-        (sub.message_text || "").replace(/"/g, '""'), // Escape quotes for CSV
+        (sub.message_text || "").replace(/"/g, '""'),
         sub.top_tag || "",
         (sub.tags || []).join("; "),
         sub.review_status,
@@ -187,9 +186,8 @@ serve(async (req: Request) => {
         videoLink,
       ]);
 
-      // Add individual text file for easier reading
       if (sub.message_text) {
-        zip.file(`submission-${sub.id}/message.txt`, sub.message_text);
+        zip.file(`${folderName}/message.txt`, sub.message_text);
       }
     }
 
@@ -199,9 +197,8 @@ serve(async (req: Request) => {
     ].join("\n");
 
     zip.file("submissions.csv", csvContent);
-    zip.file("README.txt", "Media files (Audio/Video) are provided as downloadable links in the CSV file to ensure reliable export of large datasets.");
+    zip.file("README.txt", "Media files are included in the folders. Links in CSV for backup.");
 
-    // Generate ZIP
     const zipBlob = await zip.generateAsync({
       type: "uint8array",
       compression: "DEFLATE",

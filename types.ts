@@ -30,6 +30,7 @@ export interface AlumniSubmission {
   workPlace?: string;
   country?: string;
   region?: string;
+  instagram?: string;
   consentGiven: boolean;
   reviewStatus: ReviewStatus;
   adminNotes?: string;

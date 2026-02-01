@@ -4,9 +4,11 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { Navbar } from "@/components/Navbar";
 import { HeroCTA } from "@/components/HeroCTA";
 import { DynamicGallery } from "@/components/DynamicGallery";
-import { LegacySection } from "@/components/LegacySection";
-import { TestimonialSection } from "@/components/TestimonialSection";
-import { CampusBanner } from "@/components/CampusBanner";
+import MottoSection from "@/components/MottoSection";
+import PillarsSection from "@/components/PillarsSection";
+import FounderQuoteSection from "@/components/FounderQuoteSection";
+import AuthorsNoteSeal from "@/components/AuthorsNoteSeal";
+import { CarouselSection } from "@/components/CarouselSection";
 
 const HomePage: React.FC = () => {
   const navigate = useNavigate();
@@ -18,11 +20,15 @@ const HomePage: React.FC = () => {
       <Navbar />
       <main className="flex-1">
         <HeroCTA />
+
+        <MottoSection />
+        <CarouselSection />
+        <PillarsSection />
+        <FounderQuoteSection />
+        <AuthorsNoteSeal />
+
         <div className="my-8"></div>
         <DynamicGallery />
-        <LegacySection />
-        <TestimonialSection />
-        <CampusBanner />
       </main>
     </div>
   );

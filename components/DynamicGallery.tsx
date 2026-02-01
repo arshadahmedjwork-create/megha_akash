@@ -31,64 +31,66 @@ export function DynamicGallery() {
     if (visibleItems.length === 0) return null;
 
     return (
-        <section className="py-20 bg-slate-50">
-            <div className="max-w-7xl mx-auto px-6">
-                <h2 className="text-3xl font-display font-bold text-center mb-12 text-slate-900">
-                    A Legacy in Pictures
-                </h2>
+        <section className="py-24 bg-background border-t border-sandstone/10">
+            <div className="max-w-6xl mx-auto px-6">
+                <div className="text-center mb-16">
+                    <span className="font-display text-sm tracking-[0.2em] text-authority uppercase mb-3 block">
+                        Visual Archive
+                    </span>
+                    <h2 className="text-4xl font-serif text-primary">
+                        A Legacy in Pictures
+                    </h2>
+                </div>
 
-                <div className="relative group max-w-5xl mx-auto">
-                    {/* Image Container */}
-                    <div className="overflow-hidden rounded-2xl aspect-[16/9] bg-slate-200 relative shadow-xl">
+                <div className="relative max-w-4xl mx-auto">
+                    {/* Artifact Viewer Frame */}
+                    <div className="overflow-hidden rounded-sm aspect-[4/3] md:aspect-[16/9] bg-surface-mist relative shadow-2xl border-4 border-white/50 ring-1 ring-sandstone/20">
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={currentIndex}
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: -20 }}
-                                transition={{ duration: 0.4 }}
+                                initial={{ opacity: 0, scale: 1.02 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0 }}
+                                transition={{ duration: 0.8, ease: "easeInOut" }}
                                 className="absolute inset-0"
                             >
                                 <img
                                     src={visibleItems[currentIndex].image_url}
-                                    alt={visibleItems[currentIndex].caption || "Gallery Image"}
-                                    className="w-full h-full object-cover"
+                                    alt={visibleItems[currentIndex].caption || "Archive Image"}
+                                    className="w-full h-full object-cover grayscale-[30%] hover:grayscale-0 transition-all duration-1000"
                                 />
                                 {visibleItems[currentIndex].caption && (
-                                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 pt-20">
-                                        <p className="text-white text-lg font-medium">{visibleItems[currentIndex].caption}</p>
+                                    <div className="absolute bottom-8 left-0 right-0 text-center">
+                                        <span className="inline-block px-6 py-3 bg-white/90 backdrop-blur-md text-primary font-serif italic text-lg shadow-sm border border-sandstone/20">
+                                            {visibleItems[currentIndex].caption}
+                                        </span>
                                     </div>
                                 )}
                             </motion.div>
                         </AnimatePresence>
                     </div>
 
-                    {/* Controls */}
-                    <button
-                        onClick={prevSlide}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-slate-900 p-3 rounded-full shadow-lg backdrop-blur-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 opacity-0 group-hover:opacity-100"
-                        aria-label="Previous slide"
-                    >
-                        <ChevronLeft size={24} />
-                    </button>
-                    <button
-                        onClick={nextSlide}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-slate-900 p-3 rounded-full shadow-lg backdrop-blur-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 opacity-0 group-hover:opacity-100"
-                        aria-label="Next slide"
-                    >
-                        <ChevronRight size={24} />
-                    </button>
+                    {/* Minimal Controls */}
+                    <div className="flex justify-center mt-12 gap-8 items-center">
+                        <button
+                            onClick={prevSlide}
+                            className="p-3 text-primary/40 hover:text-primary transition-colors focus:outline-none"
+                            aria-label="Previous artifact"
+                        >
+                            <ChevronLeft size={32} strokeWidth={1} />
+                        </button>
 
-                    {/* Indicators */}
-                    <div className="flex justify-center mt-6 gap-2">
-                        {visibleItems.map((_, idx) => (
-                            <button
-                                key={idx}
-                                onClick={() => setCurrentIndex(idx)}
-                                className={`h-2.5 rounded-full transition-all ${idx === currentIndex ? 'w-8 bg-blue-600' : 'w-2.5 bg-slate-300 hover:bg-slate-400'}`}
-                                aria-label={`Go to slide ${idx + 1}`}
-                            />
-                        ))}
+                        <span className="font-display text-xs tracking-[0.2em] text-authority uppercase">
+                            {currentIndex + 1} / {visibleItems.length}
+                        </span>
+
+                        <button
+                            onClick={nextSlide}
+                            className="p-3 text-primary/40 hover:text-primary transition-colors focus:outline-none"
+                            aria-label="Next artifact"
+                        >
+                            <ChevronRight size={32} strokeWidth={1} />
+                        </button>
                     </div>
                 </div>
             </div>

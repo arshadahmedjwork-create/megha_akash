@@ -178,7 +178,7 @@ const SubmissionDetailModal: React.FC<SubmissionDetailModalProps> = ({ submissio
                     <div className="flex items-center space-x-2">
                         <button
                             onClick={handleDownload}
-                            className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
+                            className="flex items-center space-x-2 px-4 py-2 bg-[#556B2F] text-white rounded-lg hover:bg-[#3A4630] transition-colors text-sm font-medium"
                             title="Download as ZIP"
                         >
                             <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -195,8 +195,19 @@ const SubmissionDetailModal: React.FC<SubmissionDetailModalProps> = ({ submissio
                 <div className="p-6 space-y-6">
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-4 text-sm">
                         <DetailItem label="Full Name" value={submission.fullName} />
-                        <DetailItem label="Email" value={<a href={`mailto:${submission.email}`} className="text-indigo-600 hover:underline">{submission.email}</a>} />
-                        <DetailItem label="Roll Number" value={submission.rollNumber} />
+                        <DetailItem label="Email" value={<a href={`mailto:${submission.email}`} className="text-[#556B2F] hover:underline">{submission.email}</a>} />
+                        {submission.instagram ? (
+                            <DetailItem label="Instagram" value={
+                                <a href={submission.instagram} target="_blank" rel="noopener noreferrer" className="text-[#556B2F] hover:underline flex items-center gap-1">
+                                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path fillRule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.468 4.66c.636-.247 1.363-.416 2.427-.465C8.901 4.134 9.256 4.122 12 4.122c2.72 0 3.256.011 4.066.038 1.13.034 1.74.15 2.181.331.57.234 1.05.514 1.528.992.479.479.758.959.992 1.528.17.442.296 1.01.332 2.181.027.81.042 1.353.042 4.066 0 2.713-.015 3.256-.042 4.066-.036 1.17-.162 1.74-.332 2.181-.234.57-.514 1.05-.992 1.528-.479.479-.959.758-1.528.992-.44.172-1.05.299-2.22.335-.853.027-1.33.042-4.18.042-2.85 0-3.328-.015-4.18-.042-1.17-.036-1.78-.163-2.22-.335-.569-.234-1.05-.514-1.528-.992-.479-.479-.758-.959-.992-1.528-.172-.441-.299-1.05-.335-2.22-.027-.853-.042-1.33-.042-4.18.042-2.85.015-3.328.042-4.18.036-1.17.163-1.78.335-2.22.234-.569.514-1.05.992-1.528.479-.479.959-.758 1.528-.992.441-.172 1.05-.299 2.22-.335.853-.027 1.33-.042 4.18-.042z" clipRule="evenodd" />
+                                    </svg>
+                                    View Profile
+                                </a>
+                            } />
+                        ) : (
+                            <DetailItem label="Instagram" value="-" />
+                        )}
                         <DetailItem label="Institution" value={institutionLabel} />
                         <DetailItem label="Batch Year" value={submission.batchYear} />
                         {submission.designation && <DetailItem label="Designation" value={submission.designation} />}
@@ -220,7 +231,7 @@ const SubmissionDetailModal: React.FC<SubmissionDetailModalProps> = ({ submissio
                             <h3 className="text-base font-semibold text-slate-700 mb-2">🎵 Voice Note</h3>
                             {isLoadingMedia ? (
                                 <div className="flex items-center justify-center p-4 bg-slate-50 rounded-lg">
-                                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+                                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#556B2F]"></div>
                                     <span className="ml-3 text-slate-600">Loading audio...</span>
                                 </div>
                             ) : audioSignedUrl ? (
@@ -256,7 +267,7 @@ const SubmissionDetailModal: React.FC<SubmissionDetailModalProps> = ({ submissio
                                 id="reviewStatus"
                                 value={reviewStatus}
                                 onChange={(e) => setReviewStatus(e.target.value as ReviewStatus)}
-                                className="w-full sm:w-1/2 px-3 py-2 border border-slate-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                className="w-full sm:w-1/2 px-3 py-2 border border-slate-300 rounded-lg shadow-sm focus:ring-[#556B2F] focus:border-[#556B2F] transition"
                             >
                                 {Object.values(ReviewStatus).map(status => (
                                     <option key={status} value={status}>{status.charAt(0).toUpperCase() + status.slice(1)}</option>
@@ -270,7 +281,7 @@ const SubmissionDetailModal: React.FC<SubmissionDetailModalProps> = ({ submissio
                                 rows={4}
                                 value={adminNotes}
                                 onChange={(e) => setAdminNotes(e.target.value)}
-                                className="w-full px-3 py-2 border border-slate-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                className="w-full px-3 py-2 border border-slate-300 rounded-lg shadow-sm focus:ring-[#556B2F] focus:border-[#556B2F] transition"
                                 placeholder="Add internal notes here..."
                             />
                         </div>
@@ -279,7 +290,7 @@ const SubmissionDetailModal: React.FC<SubmissionDetailModalProps> = ({ submissio
 
                 <div className="sticky bottom-0 bg-slate-50 border-t border-slate-200 px-6 py-4 flex justify-end space-x-3">
                     <button onClick={onClose} className="px-4 py-2 border border-slate-300 text-sm font-medium rounded-lg text-slate-700 bg-white hover:bg-slate-50">Cancel</button>
-                    <button onClick={handleSave} className="px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700">Save Changes</button>
+                    <button onClick={handleSave} className="px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-[#556B2F] hover:bg-[#3A4630]">Save Changes</button>
                 </div>
             </div>
         </div>

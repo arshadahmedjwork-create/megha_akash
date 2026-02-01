@@ -1,11 +1,22 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { fadeInUp, staggerContainer } from "@/lib/motionPresets";
-import campusImage from "@/assets/campus.jpg";
+import { motion, useScroll, useTransform } from "framer-motion";
+import schoolBuilding from "@/assets/school-building.jpg";
+import heroVideo from "@/assets/hero-video.mp4";
+import { earnedCtaVariants } from "@/lib/monasticMotion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useEffect, useState } from "react";
 import { contentService } from "@/services/contentService";
+import { FormattedText } from "@/components/FormattedText";
+import { TrueFocus } from "@/components/ui/motion/TrueFocus";
+import { ElectricBorder } from "@/components/ui/motion/ElectricBorder";
+import { motionTokens } from "@/lib/motion-tokens";
 
 export function HeroCTA() {
+  const reducedMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
+  const y = useTransform(scrollY, [0, 300], [0, 100]); // Scroll Float Parallax
+
   const [content, setContent] = useState({
     badge: "60th Anniversary",
     headline: "60 Years of St. Joseph's",
@@ -31,80 +42,84 @@ export function HeroCTA() {
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden">
-      {/* Background image */}
-      <div className="absolute inset-0 -z-30">
-        <img
-          src={campusImage}
-          alt="St. Joseph's campus"
-          className="h-full w-full object-cover"
-        />
+    <section className="relative h-[85vh] overflow-hidden flex items-center justify-center">
+      {/* Background with Video & Gradual Blur */}
+      <div className="absolute inset-0 z-0">
+        <motion.div style={{ y }} className="w-full h-full">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover"
+          >
+            <source src={heroVideo} type="video/mp4" />
+            <img src={schoolBuilding} alt="St. Joseph's School Building" className="w-full h-full object-cover" />
+          </video>
+        </motion.div>
+
+        {/* Heritage Green Overlay & Gradual Blur */}
+        <div className="absolute inset-0 bg-primary/80 mix-blend-multiply opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-50" />
+
+        {/* Gradual Blur Animation */}
+        {!reducedMotion && (
+          <motion.div
+            className="absolute inset-0 pointer-events-none"
+            animate={{ backdropFilter: ["blur(0px)", "blur(2px)", "blur(0px)"] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "linear", repeatType: "mirror" }}
+          />
+        )}
       </div>
 
-      {/* Blue brand tint overlay */}
-      <div className="absolute inset-0 -z-20 bg-[hsl(220,75%,26%)]/60" />
-
-      {/* Subtle gradient fade to anchor content */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-transparent to-black/20" />
-
-      {/* Foreground content */}
+      {/* Content */}
       <motion.div
-        className="mx-auto flex min-h-[72vh] max-w-6xl items-center justify-center px-5 py-16 sm:min-h-[78vh] sm:py-20"
-        variants={staggerContainer}
-        initial="hidden"
-        animate="visible"
+        style={{ opacity, y }} // Scroll Float
+        className="relative z-10 text-center px-4 max-w-4xl mx-auto"
       >
-        <div className="w-full max-w-[640px] text-center">
-          {/* Badge */}
-          <motion.div
-            className="mx-auto mb-4 w-fit"
-            variants={fadeInUp}
-          >
-            <span className="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white/95 backdrop-blur-sm">
-              {content.badge}
-            </span>
-          </motion.div>
+        {/* Badge */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: motionTokens.easing.enter }}
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white/90 mb-8 mx-auto"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+          <span className="text-sm font-medium tracking-widest uppercase">{content.badge}</span>
+        </motion.div>
 
-          {/* Headline */}
-          <motion.h1
-            className="font-display text-[32px] font-bold tracking-tight text-white sm:text-[44px] md:text-[56px] leading-[1.15]"
-            variants={fadeInUp}
-          >
-            {content.headline}
-          </motion.h1>
+        {/* Headline with True Focus */}
+        <TrueFocus delay={0.2} className="mb-8">
+          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl text-white tracking-tight leading-tight">
+            <FormattedText text={content.headline} />
+          </h1>
+        </TrueFocus>
 
-          {/* Divider */}
-          <motion.div
-            className="mx-auto my-5 h-px w-16 bg-white/30"
-            variants={fadeInUp}
-          />
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4, duration: 1 }}
+          className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto font-light leading-relaxed mb-12"
+        >
+          <FormattedText text={content.subheadline} as="p" />
+        </motion.div>
 
-          {/* Body */}
-          <motion.p
-            className="mx-auto max-w-prose text-base leading-relaxed text-white/85 sm:text-lg"
-            variants={fadeInUp}
-          >
-            {content.subheadline}
-          </motion.p>
-
-          {/* CTA */}
-          <motion.div
-            className="mt-7 flex justify-center"
-            variants={fadeInUp}
-          >
+        {/* Earned CTA with Electric Border */}
+        <motion.div
+          variants={earnedCtaVariants}
+          initial="hidden"
+          animate="visible"
+          className="inline-block"
+        >
+          <ElectricBorder color="var(--accent)" className="rounded-full" radiusClass="rounded-full">
             <Link
               to="/alumni/submit"
-              className="inline-flex items-center justify-center rounded-2xl bg-white px-8 py-4 text-sm font-semibold text-[hsl(220,75%,26%)] shadow-lg transition hover:bg-white/95 focus:outline-none focus:ring-2 focus:ring-white/70 focus:ring-offset-2 focus:ring-offset-[hsl(220,75%,26%)]"
+              className="group relative inline-flex items-center gap-3 px-8 py-4 bg-white text-primary font-serif italic text-lg rounded-full transition-all duration-500 hover:bg-mist hover:pr-10 overflow-hidden"
             >
-              {content.ctaLabel}
+              <span>{content.ctaLabel}</span>
             </Link>
-          </motion.div>
-
-          {/* Microcopy */}
-
-
-
-        </div>
+          </ElectricBorder>
+        </motion.div>
       </motion.div>
     </section>
   );

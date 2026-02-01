@@ -41,6 +41,7 @@ export interface Database {
           designation: string | null
           work_place: string | null
           country: string | null
+          instagram: string | null
         }
         Insert: {
           id: string
@@ -66,6 +67,7 @@ export interface Database {
           designation?: string | null
           work_place?: string | null
           country?: string | null
+          instagram?: string | null
         }
         Update: {
           id?: string
@@ -91,6 +93,7 @@ export interface Database {
           designation?: string | null
           work_place?: string | null
           country?: string | null
+          instagram?: string | null
         }
       }
       site_content: {

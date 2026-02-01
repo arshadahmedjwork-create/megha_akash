@@ -8,6 +8,7 @@ import { PillarCard } from "@/components/PillarCard";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { staggerContainer } from "@/lib/motionPresets";
 import { contentService } from "@/services/contentService";
+import { FormattedText } from "@/components/FormattedText";
 
 const icons = [
   <BookOpen className="w-5 h-5 text-primary" />,
@@ -74,9 +75,9 @@ export function LegacySection() {
         </div>
 
         {/* Intro text */}
-        <p className="text-text-secondary max-w-md mx-auto mb-12">
-          {content.intro}
-        </p>
+        <div className="text-text-secondary max-w-md mx-auto mb-12">
+          <FormattedText text={content.intro} as="p" />
+        </div>
 
         {/* Pillar Cards Grid */}
         <motion.div

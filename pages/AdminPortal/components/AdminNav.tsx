@@ -36,12 +36,12 @@ const AdminNav: React.FC<AdminNavProps> = ({ onLogout }) => {
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `px-4 py-2 rounded-md text-sm font-medium transition-colors ${isActive
-      ? 'bg-blue-700 text-white'
-      : 'text-blue-100 hover:bg-blue-600 hover:text-white'
+      ? 'bg-[#F5F5DC] text-[#556B2F]'
+      : 'text-[#F5F5DC]/80 hover:bg-[#3E4F22] hover:text-[#F5F5DC]'
     }`;
 
   return (
-    <nav className="bg-blue-800 shadow-lg">
+    <nav className="bg-[#556B2F] shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center space-x-1">
@@ -65,7 +65,7 @@ const AdminNav: React.FC<AdminNavProps> = ({ onLogout }) => {
           </div>
           <button
             onClick={onLogout}
-            className="px-4 py-2 rounded-md text-sm font-medium text-white bg-red-600 hover:bg-red-700 transition-colors"
+            className="px-4 py-2 rounded-md text-sm font-medium text-[#3A4630] bg-[#F2E8D5] hover:bg-[#E6DBC9] border border-transparent shadow-sm transition-colors"
           >
             Logout
           </button>

@@ -1,11 +1,11 @@
-import { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { content } from "@/data/content";
 import { Button } from "@/components/Button";
 import { useActiveSection, scrollToSection } from "@/hooks/useActiveSection";
-import crest from "@/assets/crest.png";
+import crest from "@/assets/stj-logo.png";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -41,9 +41,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-surface transition-shadow duration-200 ${
-        isScrolled ? "shadow-md" : ""
-      }`}
+      className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled
+        ? "bg-white/70 backdrop-blur-xl border-b border-white/30 shadow-sm"
+        : "bg-transparent border-b border-transparent"
+        }`}
     >
       <div className="border-b border-border">
         <nav className="max-w-full px-6 lg:px-8 flex items-center justify-between py-3 lg:py-4">
@@ -73,9 +74,8 @@ export function Navbar() {
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`relative text-sm font-medium transition-colors py-1 ${
-                    isActive ? "text-primary-deep" : "text-text-secondary hover:text-primary-deep"
-                  }`}
+                  className={`relative text-sm font-medium transition-colors py-1 ${isActive ? "text-primary-deep" : "text-text-secondary hover:text-primary-deep"
+                    }`}
                 >
                   {link.label}
                   <motion.span
@@ -122,9 +122,8 @@ export function Navbar() {
                     key={link.label}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className={`text-base font-medium transition-colors py-2 ${
-                      isActive ? "text-primary-deep" : "text-text-secondary hover:text-primary-deep"
-                    }`}
+                    className={`text-base font-medium transition-colors py-2 ${isActive ? "text-primary-deep" : "text-text-secondary hover:text-primary-deep"
+                      }`}
                   >
                     {link.label}
                     {isActive && (

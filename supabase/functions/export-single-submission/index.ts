@@ -189,7 +189,9 @@ serve(async (req: Request) => {
     const zipContent = await zip.generateAsync({ type: "uint8array" });
 
     // 4. Return Response
-    const safeFilename = `${submission.roll_number}_${submission.full_name.replace(/[^a-z0-9]/gi, '_')}.zip`;
+    // Use format: FirstName_LastName_ID.zip
+    const safeName = (submission.full_name || 'Anonymous').trim().replace(/[^a-z0-9]+/gi, '_');
+    const safeFilename = `${safeName}_${submission.id.substring(0, 5)}.zip`;
 
     return new Response(
       zipContent,

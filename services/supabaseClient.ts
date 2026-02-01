@@ -49,6 +49,7 @@ export async function submitAlumniMemory(
     designation?: string;
     workPlace?: string;
     country?: string;
+    instagram?: string;
     consentGiven: boolean;
   },
   messageText: string,
