@@ -1,13 +1,13 @@
 import ScrollReveal from "@/components/ui/motion/ScrollReveal";
-import { TiltedCard } from "@/components/ui/motion/TiltedCard";
+
 import PlaqueCard from "@/components/PlaqueCard";
-import { Clock, Scale, Target } from "lucide-react";
+import { Bell, Clock, Scale, Target } from "lucide-react";
 
 const pillars = [
     {
         title: "Punctuality",
         description: "Time respected here becomes habit out there.",
-        icon: <Clock className="w-6 h-6" strokeWidth={1.5} />,
+        icon: <Bell className="w-6 h-6" strokeWidth={1.5} />,
     },
     {
         title: "Discipline",
@@ -28,7 +28,7 @@ const PillarsSection = () => {
                 <ScrollReveal>
                     <div className="text-center mb-16 max-w-3xl mx-auto">
                         <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-6">
-                            The Three Pillars
+                            The Core Ethos
                         </h2>
                         <p className="text-xl text-text-secondary">
                             The foundation upon which every Josephite stands.
@@ -39,9 +39,7 @@ const PillarsSection = () => {
                 <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
                     {pillars.map((pillar, index) => (
                         <ScrollReveal key={pillar.title} delay={index * 0.15} className="h-full">
-                            <TiltedCard className="h-full">
-                                <PlaqueCard {...pillar} index={index} />
-                            </TiltedCard>
+                            <PlaqueCard {...pillar} index={index} />
                         </ScrollReveal>
                     ))}
                 </div>

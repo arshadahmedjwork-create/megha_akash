@@ -31,7 +31,7 @@ export function HeroCTA({ previewMode = false, previewContent, forceMobile, onEl
   const y = useTransform(scrollY, [0, 300], [0, 100]);
 
   const [content, setContent] = useState({
-    badge: "60th Anniversary",
+    badge: "Estd. 1965",
     headline: "Live A Legacy\nLeave A Legacy.",
     subheadline: "To commemorate our 60th milestone, we are releasing a heritage book to capture the history, memories, and stories of our incredible community. Your contribution is invaluable.",
     ctaLabel: "Share Your Memory",
@@ -217,7 +217,7 @@ export function HeroCTA({ previewMode = false, previewContent, forceMobile, onEl
           >
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
             <span
-              className="font-medium uppercase transition-all duration-300 outline-none"
+              className="font-medium transition-all duration-300 outline-none flex items-center gap-1.5"
               contentEditable={previewMode}
               suppressContentEditableWarning
               onBlur={(e) => handleTextBlur('badge', e)}
@@ -226,7 +226,12 @@ export function HeroCTA({ previewMode = false, previewContent, forceMobile, onEl
                 letterSpacing: `${isMobile ? content.badge_spacing_mobile : content.badge_spacing}px`
               }}
             >
-              {content.badge}
+              {content.badge === 'Estd. 1965' ? (
+                <>
+                  <span className="text-[0.65em] opacity-80 uppercase tracking-wider relative top-[1px]">Estd.</span>
+                  <span>1965</span>
+                </>
+              ) : content.badge}
             </span>
           </motion.div>
         </motion.div>

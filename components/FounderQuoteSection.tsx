@@ -1,87 +1,91 @@
 import { motion } from "framer-motion";
 import ScrollReveal from "@/components/ui/motion/ScrollReveal";
-import DecryptedText from "@/components/ui/motion/DecryptedText";
-import { TypewriterText } from "@/components/ui/motion/TypewriterText";
+import founderThivy from "@/assets/founder-thivy.jpg";
+import founderSwamikannu from "@/assets/founder-swamikannu.jpg";
+
+// Reusable Founder Component
+const FounderCard = ({ image, quote, name, delay }: { image: string, quote: string, name: string, delay: number }) => (
+    <div className="flex flex-col items-center text-center">
+        {/* Image */}
+        <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay }}
+            className="relative mb-8 group"
+        >
+            <div className="w-64 h-80 md:w-72 md:h-96 rounded-xl overflow-hidden shadow-xl border-4 border-[#E6DBC9]/50 relative z-10">
+                {/* Sepia/Classic Filter Overlay */}
+                <div className="absolute inset-0 bg-[#556B2F]/10 mix-blend-overlay z-20 pointer-events-none" />
+                <img
+                    src={image}
+                    alt={name}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+            </div>
+            {/* Soft Shadow/Glow behind */}
+            <div className="absolute -inset-4 bg-primary/5 rounded-full blur-2xl -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        </motion.div>
+
+        {/* Quote & Name */}
+        <ScrollReveal delay={delay + 0.2}>
+            <blockquote className="max-w-md mx-auto">
+                <p className="font-serif text-xl md:text-2xl text-primary/90 italic leading-relaxed mb-6 relative">
+                    <span className="text-4xl text-primary/20 absolute -top-4 -left-2">“</span>
+                    {quote}
+                    <span className="text-4xl text-primary/20 absolute -bottom-8 -right-2">”</span>
+                </p>
+                <cite className="not-italic">
+                    <span className="block w-12 h-0.5 bg-primary/30 mx-auto mb-3" />
+                    <span className="font-display font-semibold text-lg text-primary tracking-wide">
+                        {name}
+                    </span>
+                    <span className="block text-xs text-primary/60 uppercase tracking-widest mt-1">Founder</span>
+                </cite>
+            </blockquote>
+        </ScrollReveal>
+    </div>
+);
 
 const FounderQuoteSection = () => {
     return (
-        <section className="py-12 lg:py-24 bg-background relative overflow-hidden">
-            <div className="w-full max-w-[1400px] mx-auto px-6 md:px-12">
-                <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-                    {/* Image Side */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="relative flex justify-center lg:justify-end pr-0 lg:pr-12"
-                    >
-                        <div className="relative w-full max-w-[280px] md:max-w-sm aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border-4 border-[#E6DBC9]/50 transform rotate-2 hover:rotate-0 transition-transform duration-500">
-                            <img
-                                src="/images/founder.jpg"
-                                alt="M.A.P Swamikannu Pillai"
-                                className="w-full h-full object-cover bg-slate-200"
-                            />
-                            {/* Overlay for depth */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent"></div>
-                        </div>
-                        {/* Decorative background element */}
-                        <div className="absolute -z-10 w-64 h-64 md:w-80 md:h-80 bg-accent/20 rounded-full blur-3xl -bottom-10 -right-10 md:-bottom-12 md:-right-12"></div>
-                    </motion.div>
+        <section className="py-20 lg:py-32 bg-background relative overflow-hidden">
+            {/* Background decorative elements */}
+            <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-surface-muted to-transparent opacity-50" />
 
-                    {/* Content Side */}
-                    <div className="space-y-6 md:space-y-8 text-center lg:text-left pl-0 lg:pl-4">
-                        <div>
-                            <ScrollReveal>
-                                <h3 className="font-display text-4xl md:text-5xl lg:text-6xl text-primary font-bold mb-3 md:mb-4">
-                                    Founder's Note
-                                </h3>
-                                <div className="h-1.5 md:h-2 w-24 md:w-32 bg-[#556B2F] mx-auto lg:mx-0 rounded-full opacity-80" />
-                            </ScrollReveal>
-                        </div>
-
-                        <ScrollReveal delay={0.2}>
-                            {/* Quote Card in Rich Cream */}
-                            <blockquote className="relative bg-[#F2E8D5] p-6 md:p-10 rounded-xl shadow-md border-l-4 border-[#556B2F]">
-                                <div className="font-serif text-2xl md:text-3xl lg:text-4xl text-primary/90 leading-relaxed italic">
-                                    <TypewriterText
-                                        text={['"Age made me older.', 'Learning kept me younger."']}
-                                        speed={70}
-                                        delay={0.2}
-                                        cursor={true}
-                                        className="inline"
-                                    />
-                                </div>
-                                <footer className="mt-4 md:mt-6 font-display font-semibold text-lg md:text-xl text-primary opacity-80 flex items-center justify-center lg:justify-start gap-2 md:gap-3">
-                                    <span className="h-0.5 w-8 md:w-10 bg-primary/40"></span>
-                                    <DecryptedText
-                                        text="M.A.P Swamikannu Pillai, Founder"
-                                        speed={60}
-                                        maxIterations={12}
-                                        animateOn="view"
-                                        revealDirection="start"
-                                        sequential={true}
-                                    />
-                                </footer>
-                            </blockquote>
-                        </ScrollReveal>
-
-                        <ScrollReveal delay={0.4}>
-                            <div className="space-y-4 md:space-y-6 text-lg md:text-xl text-text-secondary leading-relaxed max-w-2xl mx-auto lg:mx-0 font-sans">
-                                <p>
-                                    In 1965, a vision took root in Kurnool — a vision of education
-                                    that transcends textbooks and transforms character. For nearly
-                                    six decades, St. Joseph's has been shaping minds, building
-                                    discipline, and nurturing leaders.
-                                </p>
-                                <p>
-                                    Every corridor, every classroom, every moment spent on this
-                                    campus carries the weight of legacy and the promise of potential.
-                                </p>
-                            </div>
-                        </ScrollReveal>
+            <div className="container mx-auto px-6">
+                <ScrollReveal>
+                    <div className="text-center mb-16 lg:mb-24">
+                        <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-primary font-bold mb-4">
+                            Founders Note
+                        </h2>
+                        <div className="h-1.5 w-24 bg-[#556B2F] mx-auto rounded-full opacity-80" />
                     </div>
+                </ScrollReveal>
+
+                <div className="grid lg:grid-cols-2 gap-16 lg:gap-8 max-w-6xl mx-auto">
+                    <FounderCard
+                        image={founderThivy}
+                        quote="Age is arithmetic. Learning is alchemy."
+                        name="Dr. Francesca Thivy"
+                        delay={0.1}
+                    />
+                    <FounderCard
+                        image={founderSwamikannu}
+                        quote="Age made me older. Learning kept me younger."
+                        name="M.A.P Swamikannu Pillai"
+                        delay={0.3}
+                    />
                 </div>
+
+                {/* Shared philosophy text */}
+                <ScrollReveal delay={0.5}>
+                    <div className="mt-20 text-center max-w-3xl mx-auto">
+                        <p className="text-lg text-text-secondary leading-relaxed font-light">
+                            United by a shared belief in the transformative power of education, their legacy continues to light the way for generations of Josephites.
+                        </p>
+                    </div>
+                </ScrollReveal>
             </div>
         </section>
     );

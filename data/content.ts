@@ -1,7 +1,7 @@
 export const content = {
   brand: {
     title: "St. Joseph's",
-    subtitle: "AGE QUOD AGIS",
+    subtitle: "60 Years Ever Since",
   },
   hero: {
     badge: "60th Anniversary",
@@ -75,9 +75,9 @@ export const content = {
   footer: {
     copyright: "© 2026 St. Joseph's Educational Society. All Rights Reserved.",
     links: [
-      { label: "Privacy Policy", href: "#" },
-      { label: "Terms", href: "#" },
-      { label: "Contact", href: "#" },
+      { label: "Privacy Policy", href: "#/alumni/privacy" },
+      { label: "Terms of Service", href: "#/alumni/terms" },
+      { label: "Contact", href: "#/alumni/contact" },
     ],
   },
 };
