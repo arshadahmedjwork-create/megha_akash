@@ -246,7 +246,7 @@ export function HeroCTA({ previewMode = false, previewContent, forceMobile, onEl
           <TrueFocus delay={0.2} className="inline-block text-left">
             <h1
               className="font-serif text-white leading-tight"
-              style={{ fontSize: isMobile ? '48px' : '90px' }}
+              style={{ fontSize: isMobile ? '36px' : '90px' }}
             >
               &quot;Live A Legacy<br />
               <span className="opacity-0">&quot;</span>Leave A Legacy&quot;
