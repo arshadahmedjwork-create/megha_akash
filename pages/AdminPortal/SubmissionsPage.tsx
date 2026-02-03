@@ -120,7 +120,6 @@ const SubmissionsPage: React.FC<SubmissionsPageProps> = ({ onLogout }) => {
 
   const filteredSubmissions = submissions.filter(sub => {
     if (filterStatus && sub.reviewStatus !== filterStatus) return false;
-    if (filterInstitution && sub.institution !== filterInstitution) return false;
     if (filterYear && sub.batchYear.toString() !== filterYear) return false;
     if (searchTerm) {
       const term = searchTerm.toLowerCase();
@@ -134,7 +133,7 @@ const SubmissionsPage: React.FC<SubmissionsPageProps> = ({ onLogout }) => {
   });
 
   return (
-    <div className="bg-slate-100 min-h-screen">
+    <div className="bg-[#F2E8D5] min-h-screen">
       <AdminNav onLogout={onLogout} />
 
       <main className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -152,8 +151,8 @@ const SubmissionsPage: React.FC<SubmissionsPageProps> = ({ onLogout }) => {
         )}
 
         {/* Filters */}
-        <div className="bg-white p-4 rounded-lg shadow mb-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="bg-white p-4 rounded-lg shadow mb-6 px-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Search
@@ -186,24 +185,6 @@ const SubmissionsPage: React.FC<SubmissionsPageProps> = ({ onLogout }) => {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Institution
-              </label>
-              <select
-                value={filterInstitution}
-                onChange={(e) => setFilterInstitution(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-[#556B2F] focus:border-[#556B2F]"
-              >
-                <option value="">All Institutions</option>
-                {INSTITUTION_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
                 Batch Year
               </label>
               <input
@@ -224,7 +205,7 @@ const SubmissionsPage: React.FC<SubmissionsPageProps> = ({ onLogout }) => {
           </div>
         ) : (
           <div className="bg-white shadow rounded-lg overflow-hidden">
-            <div className="px-4 py-3 border-b border-gray-200 bg-gray-50">
+            <div className="px-4 py-3 border-b border-gray-200 bg-[#E6DBC9]/30">
               <p className="text-sm text-gray-700">
                 Showing <span className="font-medium">{filteredSubmissions.length}</span> of{' '}
                 <span className="font-medium">{submissions.length}</span> submissions
@@ -233,13 +214,10 @@ const SubmissionsPage: React.FC<SubmissionsPageProps> = ({ onLogout }) => {
 
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
+                <thead className="bg-[#E6DBC9]/30">
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                       Name
-                    </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Institution
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                       Batch Year
@@ -263,9 +241,6 @@ const SubmissionsPage: React.FC<SubmissionsPageProps> = ({ onLogout }) => {
                           {submission.fullName}
                         </div>
                         <div className="text-sm text-gray-500">{submission.email}</div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                        {INSTITUTION_OPTIONS.find(o => o.value === submission.institution)?.label || submission.institution}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         {submission.batchYear}

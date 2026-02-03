@@ -16,7 +16,6 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
 
   // Filters
   const [filterStatus, setFilterStatus] = useState<string>('');
-  const [filterInstitution, setFilterInstitution] = useState<string>('');
   const [filterYear, setFilterYear] = useState<string>('');
 
   // Stats
@@ -56,7 +55,6 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
       // Build query params
       const params = new URLSearchParams();
       if (filterStatus) params.append('reviewStatus', filterStatus);
-      if (filterInstitution) params.append('institution', filterInstitution);
       if (filterYear) params.append('batchYear', filterYear);
 
       const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/export-submissions?${params.toString()}`;
@@ -95,7 +93,7 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
   };
 
   return (
-    <div className="bg-background min-h-screen text-[#3E4F22]">
+    <div className="bg-[#F2E8D5] min-h-screen text-[#3E4F22]">
       <AdminNav onLogout={onLogout} />
 
       <main className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -170,26 +168,6 @@ const ExportPage: React.FC<ExportPageProps> = ({ onLogout }) => {
                 <option value="approved">Approved</option>
                 <option value="rejected">Rejected</option>
                 <option value="flagged">Flagged</option>
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="institution" className="block text-sm font-medium text-[#3E4F22]">
-                Institution
-              </label>
-              <select
-                id="institution"
-                value={filterInstitution}
-                onChange={(e) => setFilterInstitution(e.target.value)}
-                disabled={isExporting}
-                className="mt-1 block w-full px-3 py-2 border border-[#556B2F]/30 rounded-md shadow-sm focus:ring-[#556B2F] focus:border-[#556B2F] disabled:bg-gray-100 bg-white"
-              >
-                <option value="">All Institutions</option>
-                {INSTITUTION_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
               </select>
             </div>
 

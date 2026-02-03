@@ -23,7 +23,6 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
   const [submissions, setSubmissions] = useState<AlumniSubmission[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [filterInstitution, setFilterInstitution] = useState<string>('');
   const [filterYear, setFilterYear] = useState<string>('');
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [sortConfig, setSortConfig] = useState<{ key: keyof AlumniSubmission; direction: 'asc' | 'desc' } | null>({ key: 'createdAt', direction: 'desc' });
@@ -78,9 +77,6 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
 
   const filteredSubmissions = useMemo(() => {
     let filtered = submissions;
-    if (filterInstitution) {
-      filtered = filtered.filter(s => s.institution === filterInstitution);
-    }
     if (filterYear) {
       filtered = filtered.filter(s => s.batchYear.toString() === filterYear);
     }
@@ -93,7 +89,7 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
       );
     }
     return filtered;
-  }, [submissions, filterInstitution, filterYear, searchTerm]);
+  }, [submissions, filterYear, searchTerm]);
 
   const sortedSubmissions = useMemo(() => {
     let sortableItems = [...filteredSubmissions];
@@ -236,7 +232,7 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
           ]
         }),
         theme: 'striped',
-        headStyles: { fillColor: [37, 99, 235] }, // Tailwind blue-600
+        headStyles: { fillColor: [85, 107, 47] }, // #556B2F
       });
 
       const pageCount = (doc as any).internal.getNumberOfPages();
@@ -252,7 +248,7 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
   };
 
   return (
-    <div className="bg-slate-100 min-h-screen font-sans">
+    <div className="bg-[#F2E8D5] min-h-screen font-sans">
       <AdminNav onLogout={onLogout} />
 
       <main className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -274,8 +270,6 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
               <DashboardHeader
                 searchTerm={searchTerm}
                 onSearchTermChange={setSearchTerm}
-                filterInstitution={filterInstitution}
-                onFilterInstitutionChange={setFilterInstitution}
                 filterYear={filterYear}
                 onFilterYearChange={setFilterYear}
                 onExportCSV={handleExportCSV}
