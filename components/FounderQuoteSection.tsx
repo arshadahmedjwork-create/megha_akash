@@ -57,7 +57,7 @@ const FounderQuoteSection = () => {
                 <ScrollReveal>
                     <div className="text-center mb-16 lg:mb-24">
                         <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-primary font-bold mb-4">
-                            Founders Note
+                            Founders' Note
                         </h2>
                         <div className="h-1.5 w-24 bg-[#556B2F] mx-auto rounded-full opacity-80" />
                     </div>
