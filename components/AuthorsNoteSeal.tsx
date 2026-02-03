@@ -36,7 +36,7 @@ const AuthorsNoteSeal = () => {
                         </div>
 
                         {/* Content Side */}
-                        <div className="p-8 md:p-10 flex-1 flex flex-col justify-center bg-mist">
+                        <div className="p-8 md:p-10 flex-1 flex flex-col justify-center items-center text-center bg-mist">
                             <h3 className="font-serif text-2xl md:text-3xl text-primary mb-6">
                                 Author's Note
                             </h3>
