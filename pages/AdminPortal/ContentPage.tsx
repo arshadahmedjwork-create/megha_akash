@@ -7,7 +7,7 @@ import { HeroCTA } from '../../components/HeroCTA';
 import { toast } from 'sonner';
 import { supabase } from '../../services/supabaseClient';
 
-type TabType = 'hero' | 'legacy' | 'testimonial' | 'gallery' | 'carousel' | 'founders' | 'author';
+type TabType = 'hero' | 'legacy' | 'gallery' | 'carousel' | 'founders' | 'author';
 
 export default function ContentPage({ onLogout }: { onLogout: () => void }) {
     const [activeTab, setActiveTab] = useState<TabType>('hero');
@@ -42,7 +42,7 @@ export default function ContentPage({ onLogout }: { onLogout: () => void }) {
         'pillar_2_title', 'pillar_2_desc',
         'pillar_3_title', 'pillar_3_desc'
     ];
-    const testimonialKeys = ['testimonial_quote', 'testimonial_author', 'testimonial_batch'];
+
     const carouselKeys = ['carousel_images'];
 
     useEffect(() => {
@@ -66,7 +66,7 @@ export default function ContentPage({ onLogout }: { onLogout: () => void }) {
         try {
             {
                 // Load all content keys including carousel
-                const allKeys = [...heroKeys, ...legacyKeys, ...testimonialKeys, ...carouselKeys];
+                const allKeys = [...heroKeys, ...legacyKeys, ...carouselKeys];
                 const data = await contentService.getSiteContent(allKeys);
                 const contentMap: Record<string, string> = {};
                 data.forEach(item => contentMap[item.key] = item.value);
@@ -160,7 +160,6 @@ export default function ContentPage({ onLogout }: { onLogout: () => void }) {
         { id: 'hero', label: 'Hero', icon: <Layout size={18} /> },
         { id: 'carousel', label: 'Carousel', icon: <Film size={18} /> },
         { id: 'legacy', label: 'Legacy', icon: <BookOpen size={18} /> },
-        { id: 'testimonial', label: 'Testimonial', icon: <Quote size={18} /> },
     ];
 
     const InputField = ({ label, fieldKey, placeholder, multiline = false, type = "text" }: { label: string; fieldKey: string; placeholder: string; multiline?: boolean; type?: string }) => {
@@ -557,16 +556,7 @@ export default function ContentPage({ onLogout }: { onLogout: () => void }) {
                     </div>
                 )}
 
-                {/* Testimonial Editor */}
-                {activeTab === 'testimonial' && !isLoading && (
-                    <div className="bg-white p-6 rounded-xl shadow-sm space-y-6 max-w-2xl">
-                        <h2 className="text-lg font-semibold text-gray-800 mb-4">Testimonial Section</h2>
-                        <InputField label="Quote" fieldKey="testimonial_quote" placeholder="St. Joseph's shaped not just my career..." multiline />
-                        <InputField label="Author Name" fieldKey="testimonial_author" placeholder="e.g. Distinguished Alumni" />
-                        <InputField label="Batch / Class" fieldKey="testimonial_batch" placeholder="e.g. Class of 1985" />
-                        <SaveButton onClick={() => saveSection(testimonialKeys, 'Testimonial section')} />
-                    </div>
-                )}
+
 
 
             </main>
