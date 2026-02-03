@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { contentService } from '../../services/contentService';
 import { SiteContent, GalleryItem } from '../../types';
 import AdminNav from './components/AdminNav';
-import { Save, Trash2, Plus, Layout, Quote, BookOpen, Megaphone, Film, Maximize2, X, Smartphone, Monitor, Grid, RotateCcw, Type, Palette } from 'lucide-react';
+import { Save, Trash2, Plus, Layout, Quote, BookOpen, Megaphone, Film, Maximize2, X, Smartphone, Monitor, Grid, RotateCcw, Type, Palette, Users, PenTool } from 'lucide-react';
 import { HeroCTA } from '../../components/HeroCTA';
 import { toast } from 'sonner';
 import { supabase } from '../../services/supabaseClient';
 
-type TabType = 'hero' | 'legacy' | 'testimonial' | 'gallery' | 'carousel';
+type TabType = 'hero' | 'legacy' | 'testimonial' | 'gallery' | 'carousel' | 'founders' | 'author';
 
 export default function ContentPage({ onLogout }: { onLogout: () => void }) {
     const [activeTab, setActiveTab] = useState<TabType>('hero');
