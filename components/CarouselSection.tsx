@@ -114,8 +114,7 @@ export function CarouselSection() {
     return (
         <section className="py-12 bg-background overflow-hidden relative z-10">
             {/* Subtle top/bottom borders */}
-            <div className="h-px w-full bg-gradient-to-r from-transparent via-primary/20 to-transparent absolute top-0" />
-            <div className="h-px w-full bg-gradient-to-r from-transparent via-primary/20 to-transparent absolute bottom-0" />
+
 
             <ParallaxText baseVelocity={-2}>
                 {images.map((img, idx) => (

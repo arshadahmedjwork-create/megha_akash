@@ -207,7 +207,7 @@ const AdminsPage: React.FC<AdminsPageProps> = ({ onLogout }) => {
           <h1 className="text-3xl font-bold text-gray-900">Manage Admins</h1>
           <button
             onClick={() => setShowCreateModal(true)}
-            className="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700"
+            className="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#556B2F] hover:bg-[#3E4F22]"
           >
             Create New Admin
           </button>
@@ -334,7 +334,7 @@ const AdminsPage: React.FC<AdminsPageProps> = ({ onLogout }) => {
                     </div>
                   </div>
                   <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
-                    <button type="submit" disabled={isCreating} className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm">
+                    <button type="submit" disabled={isCreating} className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-[#556B2F] text-base font-medium text-white hover:bg-[#3E4F22] focus:outline-none sm:ml-3 sm:w-auto sm:text-sm">
                       {isCreating ? 'Creating...' : 'Create'}
                     </button>
                     <button type="button" onClick={() => setShowCreateModal(false)} className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">

@@ -90,9 +90,7 @@ export function Navbar() {
             <Link to="/alumni/submit">
               <Button size="default">{content.hero.ctaLabel}</Button>
             </Link>
-            <Link to="/admin">
-              <Button size="default" className="bg-primary-deep hover:bg-primary">Admin Portal</Button>
-            </Link>
+
           </div>
 
           {/* Mobile Menu Button */}

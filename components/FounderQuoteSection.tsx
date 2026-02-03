@@ -30,10 +30,10 @@ const FounderCard = ({ image, quote, name, delay }: { image: string, quote: stri
         {/* Quote & Name */}
         <ScrollReveal delay={delay + 0.2}>
             <blockquote className="max-w-md mx-auto">
-                <p className="font-serif text-xl md:text-2xl text-primary/90 italic leading-relaxed mb-6 relative">
-                    <span className="text-4xl text-primary/20 absolute -top-4 -left-2">“</span>
+                <p className="font-serif text-xl md:text-2xl text-primary/90 italic leading-relaxed mb-6 relative px-8">
+                    <span className="text-4xl text-primary/20 absolute -top-2 left-0">“</span>
                     {quote}
-                    <span className="text-4xl text-primary/20 absolute -bottom-8 -right-2">”</span>
+                    <span className="text-4xl text-primary/20 absolute -top-2 right-0">”</span>
                 </p>
                 <cite className="not-italic">
                     <span className="block w-12 h-0.5 bg-primary/30 mx-auto mb-3" />
@@ -65,15 +65,15 @@ const FounderQuoteSection = () => {
 
                 <div className="grid lg:grid-cols-2 gap-16 lg:gap-8 max-w-6xl mx-auto">
                     <FounderCard
-                        image={founderThivy}
-                        quote="Age is arithmetic. Learning is alchemy."
-                        name="Dr. Francesca Thivy"
-                        delay={0.1}
-                    />
-                    <FounderCard
                         image={founderSwamikannu}
                         quote="Age made me older. Learning kept me younger."
                         name="M.A.P Swamikannu Pillai"
+                        delay={0.1}
+                    />
+                    <FounderCard
+                        image={founderThivy}
+                        quote="Age is arithmetic. Learning is alchemy."
+                        name="Dr. Francesca Thivy"
                         delay={0.3}
                     />
                 </div>
@@ -82,7 +82,7 @@ const FounderQuoteSection = () => {
                 <ScrollReveal delay={0.5}>
                     <div className="mt-20 text-center max-w-3xl mx-auto">
                         <p className="text-lg text-text-secondary leading-relaxed font-light">
-                            United by a shared belief in the transformative power of education, their legacy continues to light the way for generations of Josephites.
+                            This is the journey of the late Diwan Bahadur Louis Dominic Swamikannu Pillai, a polymath and philanthropist whose life has inspired generations. Guided by his vision, his children, the late Dr. Francesca Thivy and the late M. A. P. Swamikannu Pillai,  founded St. Joseph’s, the first English-medium school in Kurnool district, in 1965 – an enduring legacy explored in a forthcoming book.
                         </p>
                     </div>
                 </ScrollReveal>

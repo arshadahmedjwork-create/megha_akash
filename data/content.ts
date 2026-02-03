@@ -78,6 +78,7 @@ export const content = {
       { label: "Privacy Policy", href: "#/alumni/privacy" },
       { label: "Terms of Service", href: "#/alumni/terms" },
       { label: "Contact", href: "#/alumni/contact" },
+      { label: "Admin Portal (only admins)", href: "#/admin/dashboard" },
     ],
   },
 };
