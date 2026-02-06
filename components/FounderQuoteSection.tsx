@@ -17,7 +17,7 @@ const FounderCard = ({ image, quote, name, delay }: { image: string, quote: stri
         >
             <div className="w-64 h-80 md:w-72 md:h-96 rounded-xl overflow-hidden shadow-xl border-4 border-[#E6DBC9]/50 relative z-10">
                 {/* Sepia/Classic Filter Overlay */}
-                <div className="absolute inset-0 bg-[#556B2F]/10 mix-blend-overlay z-20 pointer-events-none" />
+                <div className="absolute inset-0 bg-[#3c4530]/10 mix-blend-overlay z-20 pointer-events-none" />
                 <img
                     src={image}
                     alt={name}
@@ -55,7 +55,7 @@ const FounderQuoteSection = () => {
         founder1Quote: "Age made me older. Learning kept me younger.",
         founder2Name: "Dr. Francesca Thivy",
         founder2Quote: "Age is arithmetic. Learning is alchemy.",
-        sharedText: "This is the journey of the late Diwan Bahadur Louis Dominic Swamikannu Pillai, a polymath and philanthropist whose life has inspired generations. Guided by his vision, his children, the late Dr. Francesca Thivy and the late M. A. P. Swamikannu Pillai,  founded St. Joseph’s, the first English-medium school in Kurnool district, in 1965 – an enduring legacy explored in a forthcoming book."
+        sharedText: "This is the journey of the late Diwan Bahadur Louis Dominic Swamikannu Pillai, a visionary polymath and philanthropist. Inspired by his ideals, his children founded St. Joseph’s, Kurnool district’s first English-medium school, in 1965—an enduring legacy explored in a forthcoming book."
     });
 
     useEffect(() => {
@@ -92,7 +92,7 @@ const FounderQuoteSection = () => {
                         <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-primary font-bold mb-4">
                             {content.title}
                         </h2>
-                        <div className="h-1.5 w-24 bg-[#556B2F] mx-auto rounded-full opacity-80" />
+                        <div className="h-1.5 w-24 bg-[#3c4530] mx-auto rounded-full opacity-80" />
                     </div>
                 </ScrollReveal>
 
