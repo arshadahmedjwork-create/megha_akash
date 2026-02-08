@@ -31,7 +31,7 @@ export function DynamicGallery() {
     if (visibleItems.length === 0) return null;
 
     return (
-        <section className="py-24 bg-background border-t border-sandstone/10">
+        <section className="py-24 bg-background">
             <div className="max-w-6xl mx-auto px-6">
                 <div className="text-center mb-16">
                     <span className="font-display text-sm tracking-[0.2em] text-authority uppercase mb-3 block">

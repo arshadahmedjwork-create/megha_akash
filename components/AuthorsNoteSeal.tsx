@@ -1,18 +1,30 @@
 import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import authorBg from "@/assets/author-bg.jpg";
 import { PenTool } from "lucide-react";
 import { chapterGateVariants } from "@/lib/monasticMotion";
+import { TypewriterText } from "@/components/ui/motion/TypewriterText";
+
+// Helper to strip HTML tags for the typewriter effect
+const stripHtml = (html: string) => {
+    const tmp = document.createElement("DIV");
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || "";
+};
 
 const AuthorsNoteSeal = () => {
     const [content, setContent] = useState({
         title: "Author's Note",
         authorName: "Shubhra Krishan",
-        noteP1: "I am <strong class=\"text-primary font-medium\">Shubhra Krishan</strong>, an author and journalist, chronicling the <span class=\"uppercase tracking-widest text-primary text-xs font-bold\">Sixty</span> – year legacy of St. Joseph’s.",
+        // Default content as plain text for the animation transparency
+        noteP1: "I am Shubhra Krishan, an author and journalist, chronicling the Sixty-year legacy of St. Joseph’s.",
         noteP2: "Beyond history, this book captures the spirit—friendships, values, and moments that shaped generations. I invite you to share your cherished memories and reflections; your stories will breathe life into this tribute and inspire those who follow.",
         closing: "Thank you for being part of this incredible journey."
     });
+
+    const [isOpen, setIsOpen] = useState(false);
+    const [showSignOff, setShowSignOff] = useState(false);
 
     useEffect(() => {
         import("@/services/contentService").then(({ contentService }) => {
@@ -27,17 +39,26 @@ const AuthorsNoteSeal = () => {
                 setContent(prev => ({
                     title: map.author_note_title || prev.title,
                     authorName: map.author_name || prev.authorName,
-                    noteP1: map.author_note_p1 || prev.noteP1,
-                    noteP2: map.author_note_p2 || prev.noteP2,
+                    // Strip HTML from CMS content to ensure clean typewriter animation
+                    noteP1: stripHtml(map.author_note_p1 || prev.noteP1),
+                    noteP2: stripHtml(map.author_note_p2 || prev.noteP2),
                     closing: map.author_note_closing || prev.closing,
                 }));
             }).catch(console.error);
         });
     }, []);
 
+    // Reset animation state when dialog opens
+    const handleOpenChange = (open: boolean) => {
+        setIsOpen(open);
+        if (!open) {
+            setShowSignOff(false);
+        }
+    };
+
     return (
         <section className="py-12 bg-background flex justify-center">
-            <Dialog>
+            <Dialog open={isOpen} onOpenChange={handleOpenChange}>
                 <DialogTrigger asChild>
                     <motion.button
                         variants={chapterGateVariants}
@@ -53,10 +74,10 @@ const AuthorsNoteSeal = () => {
                     </motion.button>
                 </DialogTrigger>
 
-                <DialogContent className="max-w-4xl p-0 overflow-hidden bg-mist border-sandstone/30">
-                    <div className="flex flex-col md:flex-row h-[500px]">
+                <DialogContent className="max-w-4xl p-0 overflow-hidden bg-mist border-sandstone/30 shadow-2xl">
+                    <div className="flex flex-col md:flex-row h-[600px] md:h-[500px]">
                         {/* Visual Side - Author Image */}
-                        <div className="relative md:w-2/5 h-64 md:h-full overflow-hidden">
+                        <div className="relative h-48 md:h-full md:w-2/5 shrink-0 overflow-hidden border-b md:border-b-0 md:border-r border-sandstone/20">
                             <div className="absolute inset-0 bg-primary/20 mix-blend-multiply z-10" />
                             <img
                                 src={authorBg}
@@ -66,17 +87,43 @@ const AuthorsNoteSeal = () => {
                         </div>
 
                         {/* Content Side */}
-                        <div className="p-8 md:p-10 flex-1 flex flex-col justify-center items-center text-center bg-mist">
-                            <h3 className="font-serif text-2xl md:text-3xl text-primary mb-6">
+                        <div className="flex-1 p-8 md:p-12 flex flex-col justify-center items-start text-left bg-mist overflow-y-auto">
+                            {/* Title - Appears instantly/fades in */}
+                            <motion.h3
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ duration: 0.8, ease: "easeOut" }}
+                                className="font-serif text-2xl md:text-3xl text-primary mb-8 tracking-tight w-full text-center md:text-left"
+                            >
                                 {content.title}
-                            </h3>
+                            </motion.h3>
 
-                            <div className="space-y-4 text-body text-muted-foreground leading-relaxed text-sm md:text-base">
-                                <p dangerouslySetInnerHTML={{ __html: content.noteP1 }} />
-                                <p dangerouslySetInnerHTML={{ __html: content.noteP2 }} />
-                                <p className="font-serif italic text-primary pt-2">
-                                    {content.closing}
-                                </p>
+                            {/* Body Text - Typewriter Effect */}
+                            <div className="w-full font-serif text-base md:text-lg leading-[1.6] text-primary/90 tracking-tight space-y-4 min-h-[150px]">
+                                {isOpen && (
+                                    <TypewriterText
+                                        text={[content.noteP1, content.noteP2]}
+                                        speed={30}
+                                        startDelay={800}
+                                        onComplete={() => setShowSignOff(true)}
+                                    />
+                                )}
+                            </div>
+
+                            {/* Sign-off - Fades in after typing */}
+                            <div className="mt-8 w-full text-left">
+                                <AnimatePresence>
+                                    {showSignOff && (
+                                        <motion.p
+                                            initial={{ opacity: 0, y: 10 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            transition={{ duration: 1.5, ease: "easeOut" }}
+                                            className="font-serif italic text-primary/80 text-base md:text-lg"
+                                        >
+                                            {content.closing}
+                                        </motion.p>
+                                    )}
+                                </AnimatePresence>
                             </div>
                         </div>
                     </div>
