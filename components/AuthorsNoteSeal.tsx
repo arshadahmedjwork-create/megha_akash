@@ -57,15 +57,14 @@ const AuthorsNoteSeal = () => {
     };
 
     return (
-        <section className="py-12 bg-background flex justify-center">
+        <>
             <Dialog open={isOpen} onOpenChange={handleOpenChange}>
                 <DialogTrigger asChild>
                     <motion.button
-                        variants={chapterGateVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true }}
-                        className="group flex items-center justify-center p-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl hover:bg-white/20"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.5, delay: 1 }}
+                        className="fixed bottom-8 right-8 z-50 group flex items-center justify-center p-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl hover:bg-white/20"
                     >
                         {/* The Knob */}
                         <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8A9A73] to-[#6B7C57] flex items-center justify-center shadow-inner ring-4 ring-white/10 group-hover:ring-white/30 transition-all">
@@ -87,19 +86,19 @@ const AuthorsNoteSeal = () => {
                         </div>
 
                         {/* Content Side */}
-                        <div className="flex-1 p-8 md:p-12 flex flex-col justify-center items-start text-left bg-mist overflow-y-auto">
+                        <div className="flex-1 p-8 md:p-12 flex flex-col justify-center items-center text-center bg-mist overflow-y-auto">
                             {/* Title - Appears instantly/fades in */}
                             <motion.h3
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ duration: 0.8, ease: "easeOut" }}
-                                className="font-serif text-2xl md:text-3xl text-primary mb-8 tracking-tight w-full text-center md:text-left"
+                                className="font-serif text-2xl md:text-3xl text-primary mb-8 tracking-tight w-full text-center"
                             >
                                 {content.title}
                             </motion.h3>
 
                             {/* Body Text - Typewriter Effect */}
-                            <div className="w-full font-serif text-base md:text-lg leading-[1.6] text-primary/90 tracking-tight space-y-4 min-h-[150px]">
+                            <div className="w-full font-serif text-base md:text-lg leading-[1.6] text-primary/90 tracking-tight space-y-4 min-h-[150px] text-center">
                                 {isOpen && (
                                     <TypewriterText
                                         text={[content.noteP1, content.noteP2]}
@@ -111,7 +110,7 @@ const AuthorsNoteSeal = () => {
                             </div>
 
                             {/* Sign-off - Fades in after typing */}
-                            <div className="mt-8 w-full text-left">
+                            <div className="mt-8 w-full text-center">
                                 <AnimatePresence>
                                     {showSignOff && (
                                         <motion.p
@@ -129,7 +128,7 @@ const AuthorsNoteSeal = () => {
                     </div>
                 </DialogContent>
             </Dialog>
-        </section>
+        </>
     );
 };
 
