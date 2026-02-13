@@ -86,43 +86,23 @@ const AuthorsNoteSeal = () => {
                         </div>
 
                         {/* Content Side */}
-                        <div className="flex-1 p-8 md:p-12 flex flex-col justify-center items-center text-center bg-mist overflow-y-auto">
-                            {/* Title - Appears instantly/fades in */}
-                            <motion.h3
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                transition={{ duration: 0.8, ease: "easeOut" }}
-                                className="font-serif text-2xl md:text-3xl text-primary mb-8 tracking-tight w-full text-center"
-                            >
+                        <div className="flex-1 p-8 md:p-12 flex flex-col justify-center items-start text-left bg-mist overflow-y-auto">
+                            {/* Title */}
+                            <h3 className="font-serif text-2xl md:text-3xl text-primary mb-8 tracking-tight w-full text-left">
                                 {content.title}
-                            </motion.h3>
+                            </h3>
 
-                            {/* Body Text - Typewriter Effect */}
-                            <div className="w-full font-serif text-base md:text-lg leading-[1.6] text-primary/90 tracking-tight space-y-4 min-h-[150px] text-center">
-                                {isOpen && (
-                                    <TypewriterText
-                                        text={[content.noteP1, content.noteP2]}
-                                        speed={30}
-                                        startDelay={800}
-                                        onComplete={() => setShowSignOff(true)}
-                                    />
-                                )}
+                            {/* Body Text */}
+                            <div className="w-full font-serif text-base md:text-lg leading-[1.6] text-primary/90 tracking-tight space-y-4">
+                                <p>{content.noteP1}</p>
+                                <p>{content.noteP2}</p>
                             </div>
 
-                            {/* Sign-off - Fades in after typing */}
-                            <div className="mt-8 w-full text-center">
-                                <AnimatePresence>
-                                    {showSignOff && (
-                                        <motion.p
-                                            initial={{ opacity: 0, y: 10 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            transition={{ duration: 1.5, ease: "easeOut" }}
-                                            className="font-serif italic text-primary/80 text-base md:text-lg"
-                                        >
-                                            {content.closing}
-                                        </motion.p>
-                                    )}
-                                </AnimatePresence>
+                            {/* Sign-off */}
+                            <div className="mt-8 w-full text-left">
+                                <p className="font-serif italic text-primary/80 text-base md:text-lg">
+                                    {content.closing}
+                                </p>
                             </div>
                         </div>
                     </div>
