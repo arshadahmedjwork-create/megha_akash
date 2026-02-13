@@ -45,7 +45,7 @@ const SistersSection = () => {
                 <ScrollReveal>
                     <div className="text-center mb-12 md:mb-16 lg:mb-24">
                         <h2 className="font-display text-3xl md:text-5xl lg:text-6xl text-primary font-bold mb-4">
-                            The Sisters Stalwarts
+                            The Sisters Stalwart
                         </h2>
                         <div className="h-1.5 w-16 md:w-24 bg-[#3c4530] mx-auto rounded-full opacity-80" />
                     </div>
