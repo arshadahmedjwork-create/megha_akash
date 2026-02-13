@@ -45,7 +45,7 @@ const SistersSection = () => {
                 <ScrollReveal>
                     <div className="text-center mb-12 md:mb-16 lg:mb-24">
                         <h2 className="font-display text-3xl md:text-5xl lg:text-6xl text-primary font-bold mb-4">
-                            The Sisters Stalwart
+                            The Sister Stalwarts
                         </h2>
                         <div className="h-1.5 w-16 md:w-24 bg-[#3c4530] mx-auto rounded-full opacity-80" />
                     </div>
@@ -71,7 +71,7 @@ const SistersSection = () => {
                 <ScrollReveal delay={0.7}>
                     <div className="mt-16 md:mt-19 text-center max-w-4xl mx-auto">
                         <p className="font-serif text-lg md:text-xl text-primary/70 italic mt-2">
-                            The sister stalwart who stewarded the Founders' vision for over half a century.
+                            The sisters stalwart who stewarded the Founders' vision for over half a century.
                         </p>
                     </div>
                 </ScrollReveal>
