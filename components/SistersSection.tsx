@@ -71,7 +71,7 @@ const SistersSection = () => {
                 <ScrollReveal delay={0.7}>
                     <div className="mt-16 md:mt-24 text-center max-w-4xl mx-auto">
                         <p className="font-serif text-lg md:text-xl text-primary/70 italic mt-2">
-                            who stewarded the Founders' vision for over half a century.
+                            The sister stalwarts who stewarded the Founders' vision for over half a century
                         </p>
                     </div>
                 </ScrollReveal>
