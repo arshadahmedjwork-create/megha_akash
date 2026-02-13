@@ -37,7 +37,7 @@ const SisterCard = ({ image, name, delay, imageClassName }: { image: string; nam
 
 const SistersSection = () => {
     return (
-        <section className="py-12 md:py-20 lg:py-32 bg-background relative overflow-hidden">
+        <section className="pt-12 pb-4 md:pt-20 md:pb-6 lg:pt-32 lg:pb-8 bg-background relative overflow-hidden">
             {/* Background decorative elements */}
             <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-surface-muted to-transparent opacity-50" />
 
@@ -71,7 +71,7 @@ const SistersSection = () => {
                 <ScrollReveal delay={0.7}>
                     <div className="mt-16 md:mt-19 text-center max-w-4xl mx-auto">
                         <p className="font-serif text-lg md:text-xl text-primary/70 italic mt-2">
-                            The sisters stalwart who stewarded the Founders' vision for over half a century.
+                            The sister stalwarts who stewarded the Founders' vision for over half a century.
                         </p>
                     </div>
                 </ScrollReveal>
