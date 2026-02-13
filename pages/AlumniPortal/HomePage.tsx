@@ -7,6 +7,7 @@ import { DynamicGallery } from "@/components/DynamicGallery";
 import MottoSection from "@/components/MottoSection";
 import PillarsSection from "@/components/PillarsSection";
 import FounderQuoteSection from "@/components/FounderQuoteSection";
+import SistersSection from "@/components/SistersSection";
 import AuthorsNoteSeal from "@/components/AuthorsNoteSeal";
 import { CarouselSection } from "@/components/CarouselSection";
 
@@ -25,6 +26,7 @@ const HomePage: React.FC = () => {
         <CarouselSection />
         <PillarsSection />
         <FounderQuoteSection />
+        <SistersSection />
         <AuthorsNoteSeal />
 
         <div className="my-8"></div>

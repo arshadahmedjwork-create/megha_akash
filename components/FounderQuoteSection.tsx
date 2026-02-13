@@ -57,7 +57,7 @@ const FounderQuoteSection = () => {
         founder1Quote: "Age made me older. Learning kept me younger.",
         founder2Name: "Dr. Francesca Thivy",
         founder2Quote: "Age is arithmetic. Learning is alchemy.",
-        sharedText: "As the institution commemorates its 60th year, a book is underway to honour the legacy of the late Diwan Bahadur Louis Dominic Swamikannu Pillai, a visionary polymath and philanthropist whose ideals inspired his children to found St. Joseph’s—the first English-medium school in Kurnool district."
+        sharedText: "As the institution commemorates its 60th year, a book is underway to honour the legacy left by the late Diwan Bahadur Louis Dominic Swamikannu Pillai, a visionary polymath and philanthropist whose ideals inspired his children to found St. Joseph's—the first English-medium school in Kurnool district."
     });
 
     useEffect(() => {
