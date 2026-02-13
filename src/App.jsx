@@ -2,17 +2,12 @@ import { useState, useEffect, useCallback } from 'react'
 import DomeGallery from './DomeGallery'
 import './index.css'
 
-// Images for the Dome Gallery - Akshaya's photos!
-const AKSHAYA_IMAGES = [
-    { src: '/akshaya4..jpeg', alt: 'Lovely moment' },
-    { src: '/akshaya5.jpeg', alt: 'Special day' },
-    { src: '/akshaya6..jpeg', alt: 'Cute photo' },
-    { src: '/akshaya6.jpeg', alt: 'Another memory' },
-    { src: '/akshaya7.jpeg', alt: 'Happy times' },
-    { src: '/akshaya8.jpeg', alt: 'Cherished moment' },
-    { src: '/akshaya9.jpeg', alt: 'Our adventure' },
-    { src: '/akshaya10.jpeg', alt: 'Together forever' },
-    { src: '/akshaya11.jpeg', alt: 'My love' },
+// Images for the Dome Gallery - Gopuka Kavin's photos!
+const GALLERY_IMAGES = [
+    { src: '/gopuka1.jpg', alt: 'Lovely moment' },
+    { src: '/gopuka2.jpg', alt: 'Happy times' },
+    { src: '/gopuka3.jpg', alt: 'Train adventure' },
+    { src: '/gopuka4.jpg', alt: 'Sweet kiss' },
 ]
 
 // Floating Hearts Background Component
@@ -158,7 +153,7 @@ function MainPage({ onYesClick }) {
                 💍
             </div>
 
-            <h1 className="main-title">Akshaya, will you be my Valentine?</h1>
+            <h1 className="main-title">Gopuka, will you be my Valentine?</h1>
             <p className="subtitle">✨ You make my heart skip a beat every single day ✨</p>
 
             <div className="button-container">
@@ -189,7 +184,7 @@ function MemoryPage() {
     const [displayedText, setDisplayedText] = useState('')
     const [showCursor, setShowCursor] = useState(true)
 
-    const loveMessage = "Akshaya, every moment with you feels like my favorite memory playing on repeat. You make ordinary days magical. You are my sunshine, my happiness, and my everything. I love you more than words can ever express! 💖"
+    const loveMessage = "Gopuka Kavin, every moment with you feels like my favorite memory playing on repeat. You make ordinary days magical. You are my sunshine, my happiness, and my everything. I love you more than words can ever express! 💖"
 
     useEffect(() => {
         let i = 0
@@ -256,7 +251,7 @@ function MemoryPage() {
                 <h2 className="section-title">Our Photo Gallery 📸</h2>
                 <div className="dome-gallery-wrapper">
                     <DomeGallery
-                        images={AKSHAYA_IMAGES}
+                        images={GALLERY_IMAGES}
                         fit={0.8}
                         minRadius={600}
                         maxVerticalRotationDeg={0}
@@ -272,7 +267,7 @@ function MemoryPage() {
 
             {/* Footer */}
             <footer className="footer">
-                Made with all my love for Akshaya <span>❤️</span>
+                Made with all my love for Gopuka Kavin <span>❤️</span>
             </footer>
         </div>
     )
