@@ -4,7 +4,7 @@ import ScrollReveal from "@/components/ui/motion/ScrollReveal";
 const sister1Image = "/images/sister_showrilu.jpg";
 const sister2Image = "/images/sister_rojamma.jpg";
 
-const SisterCard = ({ image, name, delay }: { image: string; name: string; delay: number }) => (
+const SisterCard = ({ image, name, delay, imageClassName }: { image: string; name: string; delay: number; imageClassName?: string }) => (
     <div className="flex flex-col items-center text-center">
         <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -19,7 +19,7 @@ const SisterCard = ({ image, name, delay }: { image: string; name: string; delay
                 <img
                     src={image}
                     alt={name}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${imageClassName || ''}`}
                 />
             </div>
             {/* Soft Shadow/Glow behind */}
@@ -64,14 +64,14 @@ const SistersSection = () => {
                     </ScrollReveal>
 
                     {/* Right Sister */}
-                    <SisterCard image={sister1Image} name="Y. Showrilu Reddy" delay={0.5} />
+                    <SisterCard image={sister1Image} name="Y. Showrilu Reddy" delay={0.5} imageClassName="scale-125 object-top" />
                 </div>
 
                 {/* Footer Text */}
                 <ScrollReveal delay={0.7}>
-                    <div className="mt-16 md:mt-24 text-center max-w-4xl mx-auto">
+                    <div className="mt-16 md:mt-19 text-center max-w-4xl mx-auto">
                         <p className="font-serif text-lg md:text-xl text-primary/70 italic mt-2">
-                            The sister stalwarts who stewarded the Founders' vision for over half a century
+                            The sister stalwarts who stewarded the Founders' vision for over half a century.
                         </p>
                     </div>
                 </ScrollReveal>
