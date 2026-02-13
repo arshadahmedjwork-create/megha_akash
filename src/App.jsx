@@ -2,12 +2,15 @@ import { useState, useEffect, useCallback } from 'react'
 import DomeGallery from './DomeGallery'
 import './index.css'
 
-// Images for the Dome Gallery - Gopuka Kavin's photos!
+// Images for the Dome Gallery - Megha's photos!
 const GALLERY_IMAGES = [
-    { src: '/gopuka1.jpg', alt: 'Lovely moment' },
-    { src: '/gopuka2.jpg', alt: 'Happy times' },
-    { src: '/gopuka3.jpg', alt: 'Train adventure' },
-    { src: '/gopuka4.jpg', alt: 'Sweet kiss' },
+    { src: '/megha1.jpg', alt: 'Beautiful moment' },
+    { src: '/megha2.jpg', alt: 'Cherished' },
+    { src: '/megha3.jpg', alt: 'Lovely smile' },
+    { src: '/megha4.jpg', alt: 'Sweet memory' },
+    { src: '/megha5.jpg', alt: 'Happiness' },
+    { src: '/megha6.jpg', alt: 'Together' },
+    { src: '/megha7.jpg', alt: 'Forever' },
 ]
 
 // Floating Hearts Background Component
@@ -118,13 +121,15 @@ function MainPage({ onYesClick }) {
 
     const handleNoHover = useCallback(() => {
         // Keep No button within visible area (not going below or too far)
-        const buttonWidth = 180
-        const buttonHeight = 60
-        const padding = 50
+        // Using larger estimated dimensions to be safe with longer text
+        const buttonWidth = 250
+        const buttonHeight = 80
+        const padding = 20
 
-        // Calculate safe bounds - keeping it in the upper/middle portion of the screen
-        const maxX = window.innerWidth - buttonWidth - padding
-        const maxY = Math.min(window.innerHeight * 0.6, window.innerHeight - buttonHeight - padding) // Keep in upper 60% of screen
+        // Calculate safe bounds
+        const maxX = Math.max(padding, window.innerWidth - buttonWidth - padding)
+        const maxY = Math.max(padding, window.innerHeight - buttonHeight - padding)
+
         const minX = padding
         const minY = padding
 
@@ -153,7 +158,7 @@ function MainPage({ onYesClick }) {
                 💍
             </div>
 
-            <h1 className="main-title">Gopuka, will you be my Valentine?</h1>
+            <h1 className="main-title">Megha, will you be my Valentine?</h1>
             <p className="subtitle">✨ You make my heart skip a beat every single day ✨</p>
 
             <div className="button-container">
@@ -184,7 +189,7 @@ function MemoryPage() {
     const [displayedText, setDisplayedText] = useState('')
     const [showCursor, setShowCursor] = useState(true)
 
-    const loveMessage = "Gopuka Kavin, every moment with you feels like my favorite memory playing on repeat. You make ordinary days magical. You are my sunshine, my happiness, and my everything. I love you more than words can ever express! 💖"
+    const loveMessage = "Megha, every moment with you feels like my favorite memory playing on repeat. You make ordinary days magical. You are my sunshine, my happiness, and my everything. I love you more than words can ever express! 💖"
 
     useEffect(() => {
         let i = 0
@@ -267,7 +272,7 @@ function MemoryPage() {
 
             {/* Footer */}
             <footer className="footer">
-                Made with all my love for Gopuka Kavin <span>❤️</span>
+                Made with all my love for Megha <span>❤️</span>
             </footer>
         </div>
     )
