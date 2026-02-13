@@ -54,7 +54,7 @@ const SistersSection = () => {
                 {/* Main Content: Image - Text - Image */}
                 <div className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-16 max-w-6xl mx-auto">
                     {/* Left Sister */}
-                    <SisterCard image={sister1Image} name="Y. Showrilu Reddy" delay={0.1} />
+                    <SisterCard image={sister2Image} name="S.C. Rojamma" delay={0.1} />
 
                     {/* Center Text */}
                     <ScrollReveal delay={0.3} className="max-w-xs text-center order-first lg:order-none mb-8 lg:mb-0">
@@ -64,7 +64,7 @@ const SistersSection = () => {
                     </ScrollReveal>
 
                     {/* Right Sister */}
-                    <SisterCard image={sister2Image} name="S.C. Rojamma" delay={0.5} />
+                    <SisterCard image={sister1Image} name="Y. Showrilu Reddy" delay={0.5} />
                 </div>
 
                 {/* Footer Text */}
