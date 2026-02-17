@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Akshaya ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: linear-gradient(135deg, #ffe6eb, #fff);
+            overflow-x: hidden;
+        }
+
+        .container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: "Great Vibes", cursive;
+            font-size: 3em;
+            color: #ff4d6d;
+            text-align: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+        }
+
+        #noBtn {
+            background: #eee;
+        }
+
+        #memoryPage {
+            display: none;
+            padding: 40px;
+        }
+
+        .typewriter {
+            font-size: 20px;
+            border-right: 2px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+        }
+
+        .timeline {
+            margin-top: 40px;
+        }
+
+        .timeline-item {
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .gif-grid img {
+            width: 200px;
+            border-radius: 15px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="bgMusic" autoplay loop>
+        <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/wav">
+    </audio>
+
+    <div class="container" id="mainPage">
+        <h1>Akshaya, will you be my Valentine? ❤️</h1>
+        <div>
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="memoryPage">
+        <h1>Our Memories Together 💫</h1>
+
+        <p class="typewriter" id="loveLetter"></p>
+
+        <div class="timeline">
+            <h2>Our Story</h2>
+
+            <div class="timeline-item">First time we met — The moment everything started.</div>
+            <div class="timeline-item">Our first long conversation that never felt long.</div>
+            <div class="timeline-item">The day I realized you mean the world to me.</div>
+        </div>
+
+        <div class="gif-grid">
+            <h2>Us in Vibes</h2>
+            <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+            <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+            <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+        </div>
+
+        <footer>Made with love for Akshaya ❤️</footer>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+        noBtn.addEventListener("mouseover", () => {
+            noBtn.style.position = "absolute";
+            noBtn.style.top = Math.random() * window.innerHeight + "px";
+            noBtn.style.left = Math.random() * window.innerWidth + "px";
+        });
+
+        document.getElementById("yesBtn").onclick = () => {
+            document.getElementById("mainPage").style.display = "none";
+            document.getElementById("memoryPage").style.display = "block";
+            typeWriter();
+        };
+
+        const text = "Akshaya, every moment with you feels like my favorite memory playing on repeat. You make ordinary days magical.";
+        let i = 0;
+
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("loveLetter").style.width = "100%";
+                document.getElementById("loveLetter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 40);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
