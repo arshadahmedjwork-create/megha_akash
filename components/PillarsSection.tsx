@@ -36,7 +36,7 @@ const PillarsSection = () => {
                     </div>
                 </ScrollReveal>
 
-                <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-7xl mx-auto">
                     {pillars.map((pillar, index) => (
                         <ScrollReveal key={pillar.title} delay={index * 0.15} className="h-full">
                             <PlaqueCard {...pillar} index={index} />
